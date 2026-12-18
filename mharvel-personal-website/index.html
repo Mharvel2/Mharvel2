@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>MHARVEL — Markets. Engineering. Ideas. Perspectives.</title>
+<meta name="description" content="MHARVEL is the personal brand of Jordan (Chukwuneme), Abuja-based Civil Engineering graduate and independent commentator on financial markets, Nigerian and global politics, economics, engineering, technology and business. MHARVELFX — Pure Price Action. No Noise.">
+<meta name="keywords" content="MHARVEL, MHARVELFX, ProjectedWealth, forex, XAUUSD gold analysis, cryptocurrency, Nigerian economy, global economics, politics, Civil Engineering, construction technology, price action, ICT, SMC">
+<meta name="author" content="Jordan (Chukwuneme) — MHARVEL">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MHARVEL — Markets. Engineering. Ideas. Perspectives.">
+<meta property="og:description" content="Financial markets, engineering, business, technology and global affairs — independent thinking from Abuja, Nigeria. MHARVELFX: Pure Price Action. No Noise.">
+<meta property="og:site_name" content="MHARVEL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MHARVEL — Markets. Engineering. Ideas. Perspectives.">
+<meta name="twitter:description" content="Markets, engineering, ideas and perspectives. Pure Price Action. No Noise.">
+<meta name="twitter:creator" content="@ProjectedWealth">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jordan (Chukwuneme)","alternateName":["MHARVEL","MHARVELFX","ProjectedWealth"],"description":"Abuja-based Civil Engineering graduate and independent commentator on financial markets, politics, economics, engineering, technology and business.","address":{"@type":"PostalAddress","addressLocality":"Abuja","addressCountry":"NG"},"sameAs":["https://x.com/ProjectedWealth","https://github.com/Mharvel2"],"knowsAbout":["Financial markets","Price action","XAUUSD","Bitcoin","Nigerian politics","Global economics","Civil Engineering","Construction technology","Web3","Artificial intelligence"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070c; --bg2:#0a0e17; --panel:#0d1220; --panel2:#111827; --line:#1e293b; --line2:#2b3a52;
+  --ink:#f4f7fb; --muted:#a7b3c4; --faint:#718096; --blue:#2f7bff; --blue2:#6db3ff; --cyan:#38e1ff;
+  --gold:#e8c476; --green:#2ee6a8; --red:#ff6b7a; --radius:18px;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--blue2);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,summary{min-height:44px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:12px;top:76px;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;background:var(--blue);color:#fff;padding:0;z-index:100;border-radius:0 0 12px 0}
+.skip:focus{width:auto;height:auto;clip:auto;clip-path:none;padding:12px 18px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(5,7,12,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800;letter-spacing:.14em;font-size:1.02rem;min-height:44px}
+.logo:hover{text-decoration:none}
+.logo .mark{width:34px;height:34px;border:1px solid var(--line2);border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#101a2e,#070b14);font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--blue2);letter-spacing:0}
+.logo small{display:block;font-size:.56rem;letter-spacing:.24em;color:var(--faint);font-weight:600}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{color:var(--muted);font-size:.86rem;font-weight:600;padding:10px 11px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--ink);text-decoration:none;background:var(--panel2)}
+nav.main a.active{color:#fff;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+.follow-btn{margin-left:8px;background:#fff;color:#000;font-weight:800;font-size:.86rem;padding:10px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.follow-btn:hover{text-decoration:none;background:var(--blue2)}
+.burger{display:none;margin-left:auto;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
+  radial-gradient(900px 480px at 85% -10%,rgba(47,123,255,.16),transparent 60%),
+  radial-gradient(700px 420px at -10% 110%,rgba(56,225,255,.07),transparent 60%),var(--bg2)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(109,179,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(109,179,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero .wrap{position:relative;padding:64px 20px 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue2);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--blue)}
+h1.mega{font-size:clamp(3.4rem,9vw,6.8rem);line-height:.95;letter-spacing:.01em;margin:16px 0 6px;font-weight:800}
+h1.mega .fx{color:transparent;-webkit-text-stroke:1.5px var(--blue2)}
+.tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,3vw,1.9rem);color:#dbe7f7;margin:8px 0 18px}
+.lede{color:var(--muted);font-size:1.06rem;max-width:56ch;margin:0 0 26px}
+.lede strong{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:.94rem;border:1px solid var(--line2);color:var(--ink);background:var(--panel2);cursor:pointer}
+.btn:hover{text-decoration:none;border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#1f6bf0}
+.btn.white{background:#fff;color:#000;border-color:#fff}
+.btn.ghost{background:transparent}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--faint);font-size:.84rem;font-family:var(--mono)}
+.hero-meta b{color:var(--ink);font-weight:600}
+/* terminal card */
+.term{background:linear-gradient(160deg,#0c1322,#070b14);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.term-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.08em}
+.dot{width:9px;height:9px;border-radius:50%}
+.term-head .right{margin-left:auto;color:var(--faint)}
+.term-body{padding:16px}
+.term-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.term-stats div{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.term-stats span{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.term-stats b{font-size:.92rem}
+.schematic{font-family:var(--mono);font-size:.66rem;color:var(--faint);margin-top:10px}
+/* ticker */
+.ticker{border-bottom:1px solid var(--line);background:#070b13;overflow:hidden}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 46s linear infinite}
+.ticker span{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;color:var(--muted);padding:11px 22px;white-space:nowrap;border-right:1px solid var(--line)}
+.ticker b{color:var(--blue2);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* sections */
+section.block{padding:72px 0}
+section.block.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.08;margin:10px 0 0;letter-spacing:-.01em}
+.sec-head h2 em{font-family:var(--serif);font-weight:600;color:var(--blue2)}
+.sec-head p{color:var(--muted);max-width:52ch;margin:0 0 4px auto}
+.page-hero{padding:64px 0 8px}
+.page-hero h1{font-size:clamp(2.5rem,6.5vw,4.4rem);line-height:1.02;margin:14px 0 16px;letter-spacing:-.015em}
+.page-hero h1 em{font-family:var(--serif);font-weight:600;color:var(--blue2)}
+.page-hero .lede{font-size:1.12rem}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2)}
+a.card{color:inherit;display:block}
+a.card:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--blue)}
+.card .num{font-family:var(--mono);font-size:.72rem;color:var(--blue2);letter-spacing:.18em}
+.card h3{margin:12px 0 8px;font-size:1.22rem;line-height:1.25}
+.card p{color:var(--muted);margin:0;font-size:.95rem}
+.card .go{margin-top:18px;font-weight:800;font-size:.86rem;color:var(--blue2)}
+.pillar-icon{width:46px;height:46px;border-radius:13px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center;color:var(--blue2)}
+.pillar-icon svg{width:23px;height:23px}
+/* mix bar */
+.mix{display:flex;height:52px;border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
+.mix div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;font-weight:600;color:#04101f;min-width:0;overflow:hidden;white-space:nowrap;padding:0 4px}
+.mix-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.86rem}
+.mix-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:7px}
+/* philosophy */
+.philo{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.big-quote{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.15;margin:0}
+.big-quote em{color:var(--blue2)}
+.principles{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.principles li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:14px}
+.principles li:first-child{padding-top:2px}
+.principles .n{font-family:var(--mono);color:var(--blue2);font-size:.8rem;padding-top:4px}
+.principles b{display:block;margin-bottom:3px}
+.principles span{color:var(--muted);font-size:.94rem}
+/* x cards */
+.x-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
+.x-top{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#1b2c4d,#0a1120);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--blue2);flex:none}
+.x-top b{display:block;line-height:1.25}
+.x-top span{color:var(--faint);font-size:.86rem}
+.x-card p{color:var(--muted);margin:0;font-size:.95rem;flex:1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,196,118,.4);padding:4px 10px;border-radius:999px;width:max-content}
+.badge.blue{color:var(--blue2);border-color:rgba(109,179,255,.4)}
+.badge.green{color:var(--green);border-color:rgba(46,230,168,.4)}
+.embed-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-height:220px}
+.embed-box .fallback{color:var(--muted);font-size:.94rem}
+/* articles */
+.art-card{display:flex;flex-direction:column}
+.art-card img{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:16px;border:1px solid var(--line)}
+.art-meta{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);flex-wrap:wrap}
+.art-meta .cat{color:var(--blue2)}
+.art-card h3{font-family:var(--serif);font-weight:600;font-size:1.45rem}
+.art-card p{flex:1}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:.74rem;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.chip{background:var(--panel);border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:9px 17px;font-weight:700;font-size:.87rem;cursor:pointer;min-height:44px}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.search{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line2);border-radius:999px;color:var(--ink);padding:11px 18px;min-height:44px}
+.search::placeholder{color:var(--faint)}
+/* article reader */
+.reader{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+.reader h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.12;margin:16px 0}
+.reader .standfirst{font-size:1.15rem;color:var(--muted)}
+.reader .body p{font-size:1.06rem;color:#d7e0ec;margin:0 0 22px}
+.reader img.hero-img{width:100%;border-radius:var(--radius);border:1px solid var(--line);margin:26px 0}
+.back-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+/* tabs */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.tab-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.tab-panel h3{font-size:1.5rem;margin:0 0 10px}
+.tab-panel p{color:var(--muted);margin:0 0 12px}
+/* lists / timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line2)}
+.timeline li{position:relative;padding:0 0 30px 38px}
+.timeline li::before{content:"";position:absolute;left:0;top:7px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.timeline .when{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue2)}
+.timeline h3{margin:5px 0 5px;font-size:1.15rem}
+.timeline p{color:var(--muted);margin:0;max-width:62ch}
+.fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.fact-grid div{padding:20px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.fact-grid div:nth-child(odd){border-right:1px solid var(--line)}
+.fact-grid span{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+.fact-grid b{font-size:1rem}
+.notice{border:1px solid rgba(232,196,118,.35);background:rgba(232,196,118,.06);border-radius:var(--radius);padding:22px 24px;color:#e9dfc8;font-size:.95rem}
+.notice b{color:var(--gold)}
+.notice.blue{border-color:rgba(109,179,255,.35);background:rgba(47,123,255,.07);color:#cfdef5}
+.notice.blue b{color:var(--blue2)}
+.debate{font-family:var(--serif);font-size:1.3rem;line-height:1.4;margin:0 0 10px}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checklist li{display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--muted)}
+.checklist li::before{content:"→";color:var(--blue2);font-weight:800}
+.checklist b{color:var(--ink)}
+/* forms */
+form .field{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:.88rem;margin-bottom:7px}
+label .hint{color:var(--faint);font-weight:500}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:12px 15px;min-height:48px}
+textarea{min-height:130px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(47,123,255,.25)}
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.status{margin-top:16px;padding:14px 17px;border-radius:12px;font-size:.92rem;display:none}
+.status.show{display:block}
+.status.ok{background:rgba(46,230,168,.1);border:1px solid rgba(46,230,168,.4);color:#b9f4dd}
+.status.info{background:rgba(47,123,255,.1);border:1px solid rgba(109,179,255,.4);color:#cfdef5}
+/* admin */
+.admin-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.admin-list{display:grid;gap:12px}
+.admin-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.admin-item h4{margin:0 0 4px;font-size:1rem}
+.admin-item p{margin:0;color:var(--faint);font-size:.84rem}
+.admin-item .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small-btn{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:8px 14px;font-size:.84rem;font-weight:700;cursor:pointer;min-height:40px}
+.small-btn:hover{border-color:var(--blue)}
+.small-btn.danger{color:var(--red)}
+.small-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+code,pre{font-family:var(--mono)}
+pre{background:#04060a;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;font-size:.8rem;line-height:1.65;color:#b9cdf0;margin:12px 0}
+.check-row{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:600}
+.check-row input{width:20px;height:20px;accent-color:var(--blue)}
+/* footer */
+footer.site{border-top:1px solid var(--line);background:#04060a;padding:56px 0 34px;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 16px}
+.foot-grid a{display:flex;align-items:center;min-height:40px;color:var(--muted);font-size:.94rem}
+.foot-grid a:hover{color:var(--ink)}
+.foot-brand{font-size:1.6rem;font-weight:800;letter-spacing:.12em}
+.foot-note{color:var(--faint);font-size:.84rem;border-top:1px solid var(--line);padding-top:22px;display:grid;gap:8px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+@media (max-width:1020px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)}
+  .philo,.tab-panel,.admin-grid{grid-template-columns:1fr}
+  nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);flex-direction:column;padding:12px 20px 18px;align-items:stretch}
+  nav.main.open{display:flex}
+  nav.main a{padding:12px 10px}
+  .burger{display:block}
+  .follow-btn{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .fact-grid{grid-template-columns:1fr}
+  .fact-grid div:nth-child(odd){border-right:none}
+  section.block{padding:52px 0}
+  .hero .wrap{padding:44px 20px 44px}
+  .sec-head p{margin-left:0}
+  .foot-grid{grid-template-columns:1fr}
+  .term-stats{grid-template-columns:1fr 1fr 1fr}
+  .mix div{font-size:.62rem}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#/home" aria-label="MHARVEL home"><span class="mark">M</span><span>MHARVEL<small>MARKETS · ENGINEERING · IDEAS</small></span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav class="main" id="mainnav" aria-label="Main navigation"></nav>
+    <a class="follow-btn" href="https://x.com/ProjectedWealth" target="_blank" rel="noopener">𝕏 Follow</a>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">MHARVEL</div>
+        <p style="color:var(--muted);max-width:38ch;margin:12px 0 18px">Markets. Engineering. Ideas. Perspectives.<br><span style="color:var(--faint)">MHARVELFX — Pure Price Action. No Noise.</span></p>
+        <a class="btn white" href="https://x.com/ProjectedWealth" target="_blank" rel="noopener" style="display:inline-flex">𝕏 Follow @ProjectedWealth</a>
+      </div>
+      <div><h4>Explore</h4><div id="foot-nav"></div></div>
+      <div><h4>Profiles</h4>
+        <a href="https://x.com/ProjectedWealth" target="_blank" rel="noopener">X — @ProjectedWealth ↗</a>
+        <a href="https://github.com/Mharvel2" target="_blank" rel="noopener">GitHub — Mharvel2 ↗</a>
+        <a href="#/contact">Contact &amp; collaborations</a>
+        <a href="#/admin">Admin / CMS preview</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span><b style="color:var(--muted)">Educational content only.</b> Nothing on this site is personalised investment advice, a signal service, or a promise of returns. Markets carry risk — do your own research and make your own decisions.</span>
+      <span>© <span id="year"></span> MHARVEL · Jordan (Chukwuneme) · Abuja, Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============ data ============ */
+var X_URL="https://x.com/ProjectedWealth";
+var GH_URL="https://github.com/Mharvel2";
+var FEATURED_X=[
+ {label:"Pinned introduction",desc:"The pinned post that introduces Jordan | ProjectedWealth — who he is, what he covers, and how he thinks about markets and the world. Read it on X for the full thread and discussion.",url:"https://x.com/ProjectedWealth/status/2133973481377476819"},
+ {label:"Selected post",desc:"A selected post from @ProjectedWealth, kept here as a doorway into the wider conversation on markets, politics and economics. Open it on X to read, reply and join the debate.",url:"https://x.com/ProjectedWealth/status/2133953227637022729"}
+];
+var CATEGORIES=["Markets & Trading","Politics & Economy","Engineering & Technology","Business & Projects","Perspectives"];
+var SEED_ARTICLES=[
+ {id:"pure-price-action-no-noise",title:"Pure Price Action. No Noise.",category:"Markets & Trading",tags:["price action","philosophy","MHARVELFX"],featured:true,image:"",date:"Starter editorial",excerpt:"What the MHARVELFX philosophy actually means: read what price is doing, ignore what everyone is shouting, and let structure — not sentiment — make the argument.",body:[
+  "Every market participant is drowning in other people's opinions. Timelines full of certainty, screenshots full of hindsight, and a new prediction every hour. MHARVELFX starts from the opposite end: price is the only participant that never lies about what it did. Everything else — commentary, forecasts, narratives — is an interpretation layered on top of that record.",
+  "Pure price action means building your read from structure: where price has been, where it reacted, where liquidity sits, and whether the current move is expansion or exhaustion. It does not mean indicators are useless or that fundamentals do not matter. It means the chart is the courtroom and everything else is testimony — heard, weighed, but never confused with the verdict.",
+  "No noise is the discipline that protects that process. It means no chasing every headline, no trading because the timeline is excited, and no forcing a setup that is not there. Some days the most professional decision is to watch. A trader who cannot sit still will eventually pay the market for entertainment.",
+  "This is an educational philosophy, not a promise. Price action does not remove risk, and no framework turns an uncertain market into a certain income. What it can do is give you a consistent language for reading charts, a repeatable process, and the calm to execute it. That is the standard MHARVELFX is built around."]},
+ {id:"liquidity-explained",title:"Liquidity, Explained Without the Mystique",category:"Markets & Trading",tags:["liquidity","ICT","SMC","education"],featured:true,image:"",date:"Starter editorial",excerpt:"ICT and Smart Money Concepts get wrapped in jargon. Strip it back and liquidity is a simple idea: price moves toward where orders are waiting.",body:[
+  "Liquidity sounds like a secret. It is not. In plain terms, liquidity is the pool of orders waiting to be filled — stop-losses above old highs, breakout orders below old lows, and the resting interest that builds wherever price has repeatedly turned around. Markets need those orders to transact in size, so price is constantly drawn toward them.",
+  "That single idea explains a pattern every trader has felt: price sweeps just above an obvious high, triggers everyone's stops, then reverses hard. It was not personal and it was not random. The move collected the orders sitting there, and once they were filled, there was nothing left to hold price up.",
+  "ICT and SMC frameworks give this behaviour names — liquidity pools, inducement, displacement, market structure shifts. The vocabulary is useful only if it sharpens observation. If a concept cannot be pointed to on a chart and explained in one sentence, it is decoration, not analysis.",
+  "Used well, liquidity thinking changes the questions you ask. Instead of 'where will price go?', you ask 'where are the orders, who is trapped, and what would prove me wrong?' Those are better questions — and they keep risk, not ego, at the centre of the trade."]},
+ {id:"nigeria-through-an-economists-lens",title:"Reading Nigeria Through an Economist's Lens",category:"Politics & Economy",tags:["Nigeria","economy","governance"],featured:true,image:"",date:"Starter editorial",excerpt:"Inflation, the naira, fuel, debt and jobs: how to follow Nigerian policy debates by watching incentives and numbers instead of slogans.",body:[
+  "Nigerian politics is often discussed as theatre — personalities, camps and slogans. The economy underneath it runs on quieter forces: the price of foreign exchange, the cost of borrowing, the credibility of the central bank, and whether government revenue can cover government promises. Follow those, and the theatre starts to make sense.",
+  "Inflation is where policy becomes personal. When prices rise faster than incomes, every household becomes an unwilling economist, recalculating transport, food and rent. That is why monetary policy — interest rates, liquidity, exchange-rate management — is not an abstract topic in Nigeria. It is the difference between a salary that lasts the month and one that does not.",
+  "A useful habit is to ask three questions of any policy announcement. Who pays? Who benefits? And what happens in twelve months, not twelve days? Subsidies, tariffs, taxes and exchange-rate regimes all look different once you trace the incentives instead of repeating the press release.",
+  "This section of MHARVEL exists for that kind of conversation: Nigerian governance and economics discussed seriously, with room for disagreement and respect for evidence. The goal is not to win arguments. It is to understand the country well enough to build in it."]},
+ {id:"central-banks-move-everything",title:"Why Central Banks Move Everything",category:"Politics & Economy",tags:["central banks","rates","currencies","global economy"],featured:false,image:"",date:"Starter editorial",excerpt:"One rate decision in Washington can reprice gold, the dollar, crypto and emerging-market currencies within minutes. Here is the chain of cause and effect.",body:[
+  "It can look absurd from the outside: a committee in Washington changes a number by a quarter of a percent, and within minutes gold, the dollar, Bitcoin and currencies on other continents have all moved. But the chain of logic is real, and understanding it is basic literacy for anyone who follows markets or politics.",
+  "Interest rates are the price of money. Raise them and holding dollars pays more, borrowing costs more, and risky assets must work harder to justify themselves. Lower them and the opposite happens: capital goes looking for yield, credit loosens, and assets that pay nothing — like gold — suddenly look less expensive to hold.",
+  "The second channel is expectation. Markets rarely react to the decision itself; they react to the gap between what was expected and what arrived, and to the language about what comes next. That is why a single word in a press conference can move more money than the rate change did.",
+  "For Nigeria and other emerging economies, these decisions arrive as exchange-rate pressure, import costs and debt-service bills. Global monetary policy is therefore not foreign news. It is domestic economics, decided elsewhere — which is exactly why it deserves a permanent place in this publication."]},
+ {id:"engineers-mindset-markets",title:"What Engineering Taught Me About Markets",category:"Engineering & Technology",tags:["civil engineering","systems","risk"],featured:false,image:"",date:"Starter editorial",excerpt:"Loads, tolerances, failure modes and safety factors: a Civil Engineering education turns out to be excellent training for thinking about risk.",body:[
+  "Civil Engineering is, at its core, the discipline of respecting forces you cannot see. A structure stands because someone calculated the loads, allowed for the worst credible case, and built in a margin for everything they might have got wrong. That habit of mind transfers to markets almost perfectly.",
+  "Engineers think in systems and failure modes. They ask not only 'will this work?' but 'how would this fail, and what happens then?' A trader with the same instinct sizes positions so that being wrong is survivable, plans the exit before the entry, and treats every setup as a structure that must hold under stress — not just on a calm day.",
+  "There is also the matter of tolerances. No drawing survives contact with a real site unchanged, and no analysis survives contact with a live market unchanged. Professionalism in both fields means distinguishing between a deviation you can absorb and one that invalidates the design.",
+  "MHARVEL sits at that intersection deliberately: engineering rigour applied to markets, and market realism applied to business. Different domains, same respect for evidence, margins and consequences."]},
+ {id:"building-ai-front-desk-validation",title:"Building in Public: Validating an AI Front Desk for Clinics",category:"Business & Projects",tags:["AI","business","validation","Nigeria"],featured:false,image:"",date:"Starter editorial",excerpt:"Notes on the current project in validation: a WhatsApp-first AI front desk for clinics — and why permission and proof come before product.",body:[
+  "One of the projects under the MHARVEL umbrella is an independent, AI-powered business idea: a WhatsApp-first front desk that helps clinics handle enquiries, bookings and follow-ups. It is in validation — which means the honest status is questions, not claims. No customers are being announced here, because none are being invented.",
+  "Validation, done properly, is mostly listening. Do clinics actually lose patients to slow replies? Who answers messages today, and what does that cost in time? Would staff trust an automated assistant with appointment conversations, and what would it need to prove first? The answers decide whether there is a business, long before any code does.",
+  "The approach is permission-first: conversations before demos, consent before pilots, and evidence before expansion. That is slower than launching loudly, but it builds the only asset that matters at this stage — trust with the people the product is meant to serve.",
+  "This journal will document the process as it develops: what was tested, what was learned, and what changed. Building in public, with the numbers kept honest, is part of the MHARVEL standard."]}
+];
+var DEFAULT_BIO="I'm Jordan (Chukwuneme) — an Abuja-based Civil Engineering graduate, markets participant and independent commentator. MHARVEL is where I think in public about financial markets, Nigerian and global politics, economics, engineering, technology and business — professionally, intellectually, and without the noise.";
+var STORE_KEY="mharvel_cms_v1";
+function loadState(){
+  try{var raw=localStorage.getItem(STORE_KEY);if(raw){var s=JSON.parse(raw);if(s&&s.articles)return s;}}catch(e){}
+  return {articles:JSON.parse(JSON.stringify(SEED_ARTICLES)),bio:DEFAULT_BIO,enquiries:[]};
+}
+var state=loadState();
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+/* ============ helpers ============ */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function slugify(s){return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||("post-"+Date.now());}
+var NAV=[["home","Home"],["about","About"],["markets","Markets"],["politics","Politics & Economy"],["engineering","Engineering"],["business","Business"],["writing","Writing"],["contact","Contact"]];
+function navHTML(active){return NAV.map(function(n){return '<a href="#/'+n[0]+'" class="'+(active===n[0]?"active":"")+'">'+n[1]+'</a>';}).join("");}
+function articleCard(a){
+  return '<article class="card art-card">'+(a.image?'<img src="'+esc(a.image)+'" alt="">':"")+
+  '<div class="art-meta"><span class="cat">'+esc(a.category)+'</span><span>'+esc(a.date||"")+'</span>'+(a.featured?'<span style="color:var(--gold)">★ Featured</span>':"")+'</div>'+
+  '<h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p>'+
+  (a.tags&&a.tags.length?'<div class="tags">'+a.tags.map(function(t){return '<span class="tag">#'+esc(t)+'</span>';}).join("")+'</div>':"")+
+  '<a class="go" href="#/writing/'+esc(a.id)+'">Read article →</a></article>';
+}
+function xCard(f){
+  return '<article class="x-card"><div class="x-top"><span class="avatar">J</span><div><b>Jordan | ProjectedWealth</b><span>@ProjectedWealth · X</span></div></div>'+
+  '<span class="badge">𝕏 '+esc(f.label)+'</span><p>'+esc(f.desc)+'</p>'+
+  '<a class="btn ghost" href="'+f.url+'" target="_blank" rel="noopener">Open on X ↗</a></article>';
+}
+var ICONS={
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>',
+ building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h2m-2 4h2m-2 4h2m4-8h0m0 4h0m0 4h0"/></svg>',
+ briefcase:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+ cpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>'
+};
+function pillar(route,icon,num,title,desc){
+  return '<a class="card" href="#/'+route+'"><div class="pillar-icon">'+ICONS[icon]+'</div><div class="num" style="margin-top:16px">'+num+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="go">Explore →</div></a>';
+}
+function mixBar(){
+  var parts=[["Trading & markets",25,"#2f7bff"],["Nigeria",20,"#2ee6a8"],["US & geopolitics",20,"#e8c476"],["Global economics & finance",20,"#6db3ff"],["Tech, Web3 & wealth",15,"#c4b5fd"]];
+  return '<div class="mix" role="img" aria-label="Content mix: '+parts.map(function(p){return p[0]+" "+p[1]+"%";}).join(", ")+'">'+
+   parts.map(function(p){return '<div style="flex:'+p[1]+';background:'+p[2]+'">'+p[1]+'%</div>';}).join("")+'</div>'+
+   '<div class="mix-legend">'+parts.map(function(p){return '<span><i style="background:'+p[2]+'"></i>'+p[0]+' · '+p[1]+'%</span>';}).join("")+'</div>';
+}
+function chartSVG(){
+  var candles=[[30,150,110,165,125,1],[62,125,88,140,100,1],[94,100,78,118,112,0],[126,112,70,126,84,1],[158,84,58,98,70,1],[190,70,64,104,96,0],[222,96,52,110,64,1],[254,64,40,80,52,1],[286,52,46,84,76,0],[318,76,34,90,46,1],[350,46,28,62,38,1]];
+  var s='<svg viewBox="0 0 400 210" width="100%" role="img" aria-label="Schematic candlestick chart illustrating price structure" style="display:block">';
+  for(var i=0;i<5;i++){var y=30+i*40;s+='<line x1="0" y1="'+y+'" x2="400" y2="'+y+'" stroke="#1e293b" stroke-width="1"/>';}
+  s+='<line x1="0" y1="52" x2="400" y2="52" stroke="#e8c476" stroke-width="1" stroke-dasharray="5 5" opacity=".65"/><text x="6" y="44" fill="#e8c476" font-family="IBM Plex Mono" font-size="9">LIQUIDITY POOL</text>';
+  s+='<path d="M30 138 L126 98 L190 88 L286 64 L366 38" fill="none" stroke="#2f7bff" stroke-width="1.6" opacity=".8"/>';
+  candles.forEach(function(c){var col=c[5]?"#2ee6a8":"#ff6b7a";var top=Math.min(c[1],c[4]),h=Math.max(6,Math.abs(c[1]-c[4]));
+    s+='<line x1="'+(c[0]+7)+'" y1="'+c[2]+'" x2="'+(c[0]+7)+'" y2="'+c[3]+'" stroke="'+col+'" stroke-width="1.6"/><rect x="'+c[0]+'" y="'+top+'" width="14" height="'+h+'" rx="2" fill="'+col+'" opacity=".9"/>';});
+  s+='<circle cx="366" cy="38" r="4" fill="#38e1ff"/><text x="232" y="196" fill="#718096" font-family="IBM Plex Mono" font-size="9">STRUCTURE → DISPLACEMENT</text></svg>';
+  return s;
+}
+/* ============ views ============ */
+function viewHome(){
+  var featured=state.articles.filter(function(a){return a.featured;}).slice(0,3);
+  if(!featured.length)featured=state.articles.slice(0,3);
+  var latest=state.articles.slice(0,3);
+  return ''+
+  '<div class="hero"><div class="wrap"><div>'+
+    '<div class="eyebrow">Jordan (Chukwuneme) · Abuja, Nigeria</div>'+
+    '<h1 class="mega">MHARVEL<span class="fx">FX</span></h1>'+
+    '<p class="tagline">Markets. Engineering. Ideas. Perspectives.</p>'+
+    '<p class="lede">'+esc(state.bio)+'</p>'+
+    '<div class="cta-row"><a class="btn white" href="'+X_URL+'" target="_blank" rel="noopener">𝕏 Follow @ProjectedWealth</a><a class="btn" href="#/writing">Read the writing</a><a class="btn ghost" href="#/about">About Jordan</a></div>'+
+    '<div class="hero-meta"><span>BASE <b>Abuja, NG</b></span><span>FOCUS <b>XAUUSD · BTC · FX</b></span><span>STANDARD <b>No fake data. No hype.</b></span></div>'+
+  '</div><div class="term" aria-label="MHARVELFX price action schematic">'+
+    '<div class="term-head"><span class="dot" style="background:#ff6b7a"></span><span class="dot" style="background:#e8c476"></span><span class="dot" style="background:#2ee6a8"></span><span>MHARVELFX — PRICE ACTION DESK</span><span class="right">EDUCATIONAL</span></div>'+
+    '<div class="term-body">'+chartSVG()+
+    '<div class="term-stats"><div><span>Philosophy</span><b>Pure Price Action</b></div><div><span>Framework</span><b>ICT · SMC</b></div><div><span>Noise</span><b style="color:var(--green)">None</b></div></div>'+
+    '<p class="schematic">SCHEMATIC DIAGRAM — NOT LIVE MARKET DATA, NOT A SIGNAL.</p></div>'+
+  '</div></div></div>'+
+  '<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head"><div><div class="eyebrow">More than a trading identity</div><h2>One mind, <em>several disciplines</em></h2></div><p>MHARVEL is built at the intersection of financial markets, engineering, business, technology and global affairs. Each discipline sharpens the others.</p></div>'+
+    '<div class="grid g3">'+
+      pillar("markets","chart","01","Markets & Trading","Forex, gold (XAUUSD) and crypto read through price action, ICT and SMC — structure, liquidity and risk, explained plainly.")+
+      pillar("politics","globe","02","Politics & Economy","Nigerian governance, US politics, central banks, inflation and geopolitics — commentary built for intelligent debate.")+
+      pillar("engineering","building","03","Engineering & Technology","Civil Engineering, construction and infrastructure, BIM and digital construction — plus backend, Web3 and AI.")+
+      pillar("business","briefcase","04","Business & Projects","Gadgets, remote work and an independent AI-powered business in validation. Building, honestly and in public.")+
+      pillar("writing","pen","05","Writing & Insights","Longer articles, market breakdowns, research notes and personal perspectives — the publication side of MHARVEL.")+
+      pillar("about","cpu","06","About Jordan","The background behind the brand: engineering education, the road into markets, and the direction of travel.")+
+    '</div></div></section>'+
+
+  '<section class="block alt"><div class="wrap"><div class="philo">'+
+    '<div ><div class="eyebrow">The philosophy</div><p class="big-quote" style="margin-top:18px">“Pure Price Action.<br><em>No Noise.</em>”</p>'+
+    '<p style="color:var(--muted);max-width:46ch;margin-top:20px">Price is the only participant that never lies about what it did. Everything else is interpretation. MHARVELFX is the discipline of reading the record itself — and refusing to trade other people\u2019s excitement.</p>'+
+    '<a class="btn" href="#/markets" style="margin-top:8px">How MHARVELFX thinks →</a></div>'+
+    '<ul class="principles">'+
+      '<li><span class="n">01</span><div><b>Structure before opinion</b><span>Where price has been, where it reacted, and what would invalidate the read — before any narrative.</span></div></li>'+
+      '<li><span class="n">02</span><div><b>Liquidity is the map</b><span>Price moves toward waiting orders. Knowing where they sit explains the moves that trap everyone else.</span></div></li>'+
+      '<li><span class="n">03</span><div><b>No forced trades</b><span>Some days the most professional decision is to watch. Capital preserved is opportunity preserved.</span></div></li>'+
+      '<li><span class="n">04</span><div><b>No fake data, no hype</b><span>No invented levels, no fabricated results, no signals dressed as certainty. Ever.</span></div></li>'+
+    '</ul></div></div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head"><div><div class="eyebrow">On X — @ProjectedWealth</div><h2>The conversation <em>starts on X</em></h2></div><p>Daily commentary and debate live on X, with the Traders\u2019 Haven community on Telegram. Featured posts below link straight to the originals.</p></div>'+
+    '<div class="grid g2" style="margin-bottom:18px">'+FEATURED_X.map(xCard).join("")+'</div>'+
+    '<div class="embed-box"><div class="eyebrow" style="margin-bottom:14px">Live timeline</div>'+
+      '<a class="twitter-timeline" data-theme="dark" data-height="520" data-chrome="noheader nofooter transparent" href="'+X_URL+'">Posts by @ProjectedWealth</a>'+
+      '<p class="fallback">If the embedded timeline is blocked by your browser or by X, read everything directly at <a href="'+X_URL+'" target="_blank" rel="noopener">x.com/ProjectedWealth ↗</a>.</p></div>'+
+  '</div></section>'+
+
+  '<section class="block alt"><div class="wrap">'+
+    '<div class="sec-head"><div><div class="eyebrow">The editorial mix</div><h2>What MHARVEL <em>covers</em></h2></div><p>A deliberate balance across markets, Nigeria, geopolitics, global economics and technology — professional, intellectual, debate-driven.</p></div>'+
+    mixBar()+
+  '</div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head"><div><div class="eyebrow">Writing & insights</div><h2>Latest <em>thinking</em></h2></div><p><a href="#/writing">Browse all articles →</a></p></div>'+
+    '<div class="grid g3">'+latest.map(articleCard).join("")+'</div>'+
+    '<div class="notice blue" style="margin-top:34px"><b>Open for serious conversation.</b> Business enquiries, collaborations, professional connections and intelligent debate are welcome — start on <a href="'+X_URL+'" target="_blank" rel="noopener">X</a> or through the <a href="#/contact">contact page</a>.</div>'+
+  '</div></section>';
+}
+function pageHero(eyebrow,title,lede){
+  return '<div class="wrap page-hero"><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p class="lede">'+lede+'</p></div>';
+}
+function viewAbout(){
+  return pageHero("About","Jordan, behind <em>MHARVEL</em>",esc(state.bio))+
+  '<section class="block" style="padding-top:44px"><div class="wrap"><div class="grid g2" style="align-items:start;gap:44px"><div>'+
+    '<h2 style="font-size:1.7rem;margin:0 0 22px">The journey so far</h2><ul class="timeline">'+
+    '<li><span class="when">Foundation</span><h3>Civil Engineering</h3><p>Graduated in Civil Engineering in August 2026, with professional interests across construction, infrastructure and the digital tools reshaping both — BIM, digital construction and engineering innovation.</p></li>'+
+    '<li><span class="when">Markets</span><h3>The road into trading</h3><p>Drawn to financial markets as a system to be read, not a casino to be played. Today that means FX and crypto participation with a focus on gold (XAUUSD) and Bitcoin (BTC), analysed through ICT, SMC and pure price action.</p></li>'+
+    '<li><span class="when">Voice</span><h3>ProjectedWealth</h3><p>Building a public voice on X as <a href="'+X_URL+'" target="_blank" rel="noopener">@ProjectedWealth</a> — global markets, politics and economics — alongside the Traders\u2019 Haven community on Telegram. Professional, intellectual, debate-driven.</p></li>'+
+    '<li><span class="when">Building</span><h3>Entrepreneurship & technology</h3><p>Sells gadgets, undertakes remote work, and is building an independent AI-powered business — currently validating a WhatsApp-first AI front desk for clinics, permission-first and evidence-led. Backend and Web3 interests run alongside.</p></li>'+
+    '<li><span class="when">Direction</span><h3>Where this is going</h3><p>Toward a multidimensional professional life: engineering practice, market analysis, business ownership and a serious international audience — built on credibility rather than hype.</p></li>'+
+    '</ul></div><div>'+
+    '<div class="fact-grid">'+
+      '<div><span>Name</span><b>Jordan (Chukwuneme)</b></div><div><span>Brand</span><b>MHARVEL</b></div>'+
+      '<div><span>Based</span><b>Abuja, Nigeria</b></div><div><span>Education</span><b>Civil Engineering graduate, Aug 2026</b></div>'+
+      '<div><span>Trading identity</span><b>MHARVELFX</b></div><div><span>Philosophy</span><b>Pure Price Action. No Noise.</b></div>'+
+      '<div><span>Markets</span><b>FX · XAUUSD · BTC</b></div><div><span>Also</span><b>Gadgets · Remote work · AI business</b></div>'+
+    '</div>'+
+    '<div class="card" style="margin-top:18px"><div class="num">WORKING PRINCIPLES</div><h3>How Jordan works</h3><ul class="checklist" style="margin-top:14px">'+
+      '<li><span><b>Continuous learning</b> — practical experience and new skills, pursued deliberately.</span></li>'+
+      '<li><span><b>Professionalism</b> — clear communication, honest numbers, no fabricated claims.</span></li>'+
+      '<li><span><b>Multiple lanes, one standard</b> — engineering, markets and business held to the same bar.</span></li>'+
+      '<li><span><b>Willingness to contribute</b> — learn fast, improve visibly, add value to every team and client.</span></li>'+
+    '</ul></div>'+
+    '<div class="cta-row" style="margin-top:22px"><a class="btn white" href="'+X_URL+'" target="_blank" rel="noopener">𝕏 @ProjectedWealth</a><a class="btn" href="'+GH_URL+'" target="_blank" rel="noopener">GitHub — Mharvel2 ↗</a><a class="btn ghost" href="#/contact">Work with me</a></div>'+
+  '</div></div></div></section>';
+}
+var CONCEPTS=[
+ ["Liquidity","Where the orders are waiting","Liquidity pools form where stops and breakout orders cluster — above old highs, below old lows. Price is drawn to them because size needs counterparty. The sweep of an obvious level, followed by reversal, is the market collecting those orders. MHARVELFX reads these pools before forming any directional opinion.","LIQUIDITY POOL → SWEEP → REVERSAL"],
+ ["Market structure","The trend, defined honestly","Structure is the sequence of highs and lows that tells you who is in control. A break of structure with displacement means something different from a slow drift through a level. Defining structure first keeps analysis anchored to what price actually did — not what the timeline hopes it will do.","HH → HL → BOS → CONTINUATION"],
+ ["Displacement","When intent shows itself","Displacement is the energetic move that leaves inefficiency behind — the footprint of aggressive participation. It separates genuine repricing from noise, and it is often where a reaction is most likely when price returns to rebalance.","IMPULSE → IMBALANCE → REBALANCE"],
+ ["Risk first","Survival is the strategy","No framework removes uncertainty. Position sizing, invalidation levels and the willingness to stand aside are what keep a participant in the game long enough for an edge to matter. Engineering taught the same lesson: design for the worst credible load, not the average day.","INVALIDATION → SIZE → EXECUTE"]
+];
+function viewMarkets(){
+  return pageHero("Markets & Trading · MHARVELFX","Pure Price Action. <em>No Noise.</em>","Forex, gold and crypto commentary and education from the MHARVELFX desk — ICT, SMC and price-action concepts explained in plain language, with structure and liquidity at the centre.")+
+  '<section class="block" style="padding-top:40px"><div class="wrap">'+
+    '<div class="grid g3" style="margin-bottom:44px">'+
+      '<div class="card"><span class="badge blue">XAUUSD</span><h3>Gold analysis</h3><p>Gold is where macro and structure collide — real yields, the dollar and central-bank demand on one side; liquidity and displacement on the other. MHARVELFX reads both, in that order of honesty: chart first.</p></div>'+
+      '<div class="card"><span class="badge blue">BTC · CRYPTO</span><h3>Crypto market insights</h3><p>Bitcoin as a liquidity-sensitive asset: cycle context, market structure and the levels where orders actually sit — without the moon-talk.</p></div>'+
+      '<div class="card"><span class="badge blue">FOREX</span><h3>FX commentary</h3><p>Currency pairs read through structure and session liquidity, with central-bank policy as the backdrop that gives moves their meaning.</p></div>'+
+    '</div>'+
+    '<div class="sec-head"><div><div class="eyebrow">Concept explorer</div><h2>The MHARVELFX <em>toolkit</em></h2></div><p>Four ideas carry most of the framework. Select one to explore it.</p></div>'+
+    '<div class="tabs" role="tablist" aria-label="Trading concepts">'+CONCEPTS.map(function(c,i){return '<button class="chip concept-tab'+(i===0?" on":"")+'" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+c[0]+'</button>';}).join("")+'</div>'+
+    '<div class="tab-panel" id="concept-panel"></div>'+
+    '<div class="notice" style="margin-top:36px"><b>Educational and analytical content only.</b> Nothing here is personalised investment advice, a signal, or a guarantee of returns. No levels are published as instructions and no results are claimed. Trading FX, gold and crypto carries substantial risk of loss — do your own research and make your own decisions.</div>'+
+    '<div class="sec-head" style="margin-top:56px"><div><div class="eyebrow">From the desk</div><h2>Market <em>writing</em></h2></div><p><a href="#/writing">All articles →</a></p></div>'+
+    '<div class="grid g3">'+state.articles.filter(function(a){return a.category==="Markets & Trading";}).slice(0,3).map(articleCard).join("")+'</div>'+
+  '</div></section>';
+}
+function viewPolitics(){
+  var topics=[
+   ["Nigerian politics & governance","Policy, institutions and accountability — following incentives and numbers rather than slogans, and asking who pays, who benefits, and what happens in twelve months."],
+   ["US politics & international affairs","Washington\u2019s decisions travel. Elections, fiscal fights and foreign policy read for their market and geopolitical consequences."],
+   ["Central banks & monetary policy","Rate decisions, inflation data and the language between the lines — the single biggest driver of currencies, gold and risk assets."],
+   ["Inflation, rates & currencies","The price of money and what it does to households, businesses and the naira. Domestic economics, decided partly elsewhere."],
+   ["Trade & geopolitics","Tariffs, supply chains, energy and alliances — the slow forces that reprice everything else."],
+   ["Technology & global business","AI, platforms and industrial policy: who builds, who regulates, and where the opportunity moves next."]
+  ];
+  return pageHero("Politics & Economy","Serious conversation, <em>international readership</em>","Nigerian governance, US politics, global economics and geopolitics — analysed with evidence and argued in good faith. This section exists to encourage meaningful debate, not to win it cheaply.")+
+  '<section class="block" style="padding-top:40px"><div class="wrap">'+
+    '<div class="grid g3" style="margin-bottom:48px">'+topics.map(function(t,i){return '<div class="card"><div class="num">0'+(i+1)+'</div><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>';}).join("")+'</div>'+
+    '<div class="sec-head"><div><div class="eyebrow">The editorial mix</div><h2>Where the <em>attention</em> goes</h2></div><p>Politics and economics are not a side topic at MHARVEL — together with Nigeria coverage they are the majority of the conversation.</p></div>'+mixBar()+
+    '<div class="grid g2" style="margin-top:48px;align-items:start">'+
+      '<div class="card"><span class="badge">Debate prompts</span><h3 style="margin-top:14px">Questions worth arguing about</h3>'+
+      ['<p class="debate">“Can Nigeria grow its way out of its debt-service problem, or must revenue come first?”</p>',
+       '<p class="debate">“Is a weaker naira a policy failure — or the honest price of years of defending an unsustainable rate?”</p>',
+       '<p class="debate">“Do central banks still control inflation, or do fiscal decisions now matter more?”</p>'].join("")+
+      '<p>Take these to <a href="'+X_URL+'" target="_blank" rel="noopener">X</a> — disagreement with evidence is always welcome.</p></div>'+
+      '<div><div class="eyebrow" style="margin-bottom:16px">From this desk</div><div class="grid" style="gap:18px">'+
+        state.articles.filter(function(a){return a.category==="Politics & Economy";}).slice(0,2).map(articleCard).join("")+'</div></div>'+
+    '</div></div></section>';
+}
+function viewEngineering(){
+  return pageHero("Engineering & Technology","Built like an <em>engineer</em>","Civil Engineering graduate (August 2026) with interests across construction, infrastructure and the digital layer now reshaping both — BIM, digital construction, backend systems, Web3 and AI.")+
+  '<section class="block" style="padding-top:40px"><div class="wrap">'+
+    '<div class="grid g3" style="margin-bottom:44px">'+
+      '<div class="card"><div class="pillar-icon">'+ICONS.building+'</div><h3 style="margin-top:16px">Civil Engineering</h3><p>Structures, materials and the discipline of designing for real loads with honest safety margins. The foundation of the MHARVEL mindset: respect forces you cannot see.</p></div>'+
+      '<div class="card"><div class="pillar-icon">'+ICONS.globe+'</div><h3 style="margin-top:16px">Construction & infrastructure</h3><p>Nigeria\u2019s infrastructure story — roads, housing, water, power — and what it takes to deliver projects that last, from procurement to maintenance.</p></div>'+
+      '<div class="card"><div class="pillar-icon">'+ICONS.cpu+'</div><h3 style="margin-top:16px">BIM & digital construction</h3><p>Building Information Modelling and digital workflows: coordination before concrete, clash detection before cost overruns, data across the asset lifecycle.</p></div>'+
+      '<div class="card"><div class="pillar-icon">'+ICONS.chart+'</div><h3 style="margin-top:16px">Engineering innovation</h3><p>New materials, modular methods and smarter project delivery — where the industry is going and what young engineers should learn next.</p></div>'+
+      '<div class="card"><div class="pillar-icon">'+ICONS.cpu+'</div><h3 style="margin-top:16px">Backend & Web3</h3><p>APIs, systems thinking and decentralised technology — the software side of a builder who started with structures. Code lives on <a href="'+GH_URL+'" target="_blank" rel="noopener">GitHub</a>.</p></div>'+
+      '<div class="card"><div class="pillar-icon">'+ICONS.pen+'</div><h3 style="margin-top:16px">Technology developments</h3><p>AI tools, automation and platforms assessed practically: what actually saves time, what is theatre, and what to adopt early.</p></div>'+
+    '</div>'+
+    '<div class="philo"><div><div class="eyebrow">The through-line</div><p class="big-quote" style="margin-top:16px">Design for the worst credible load — <em>in structures, markets and business.</em></p></div>'+
+    '<ul class="principles">'+
+      '<li><span class="n">01</span><div><b>Systems, not parts</b><span>A bridge, a portfolio and a business all fail at their weakest connection.</span></div></li>'+
+      '<li><span class="n">02</span><div><b>Margins of safety</b><span>Allow for what you might have got wrong. That allowance is professionalism.</span></div></li>'+
+      '<li><span class="n">03</span><div><b>Tolerances</b><span>Know the difference between a deviation you can absorb and one that invalidates the design.</span></div></li>'+
+    '</ul></div>'+
+    '<div class="sec-head" style="margin-top:60px"><div><div class="eyebrow">From this desk</div><h2>Engineering <em>writing</em></h2></div></div>'+
+    '<div class="grid g3">'+state.articles.filter(function(a){return a.category==="Engineering & Technology";}).slice(0,3).map(articleCard).join("")+'</div>'+
+  '</div></section>';
+}
+function viewBusiness(){
+  return pageHero("Business & Projects","Building, <em>honestly</em>","Entrepreneurial interests across gadgets, remote work and technology ventures — including an independent AI-powered business currently in validation. No invented customers, no inflated claims.")+
+  '<section class="block" style="padding-top:40px"><div class="wrap">'+
+    '<div class="grid g3" style="margin-bottom:44px">'+
+      '<div class="card"><span class="badge green">Active</span><h3 style="margin-top:14px">Gadget sales</h3><p>Phones and tech gadgets, sold with product knowledge and straight answers. Commerce as a craft: sourcing, pricing, trust and after-sales care.</p></div>'+
+      '<div class="card"><span class="badge green">Active</span><h3 style="margin-top:14px">Remote work</h3><p>Remote professional work across technology and digital services — backend and Web3 interests included. Open to serious opportunities that fit.</p></div>'+
+      '<div class="card"><span class="badge">In validation</span><h3 style="margin-top:14px">AI front desk for clinics</h3><p>A WhatsApp-first AI assistant to help clinics handle enquiries and bookings. Currently in permission-first validation: listening before building, evidence before claims.</p></div>'+
+    '</div>'+
+    '<div class="grid g2" style="align-items:start;gap:44px"><div>'+
+      '<h2 style="font-size:1.7rem;margin:0 0 18px">How projects are run here</h2><ul class="checklist">'+
+      '<li><span><b>Own brand, own customers</b> — build assets that compound, not dependence on platforms.</span></li>'+
+      '<li><span><b>Low cost, open tools first</b> — validate cheaply before spending seriously.</span></li>'+
+      '<li><span><b>Service before SaaS</b> — solve it manually for real people, then automate what repeats.</span></li>'+
+      '<li><span><b>Nigeria and international</b> — local insight, global standard.</span></li>'+
+      '<li><span><b>Honest status, always</b> — validation is called validation. Revenue is claimed when it exists.</span></li></ul></div>'+
+      '<div class="card"><div class="num">COLLABORATIONS</div><h3>Open to the right opportunities</h3><p>Business ideas, technology ventures, professional roles and partnerships where engineering rigour, market literacy and clear communication add value.</p>'+
+      '<div class="cta-row" style="margin-top:20px"><a class="btn primary" href="#/contact">Start a conversation</a><a class="btn" href="'+GH_URL+'" target="_blank" rel="noopener">GitHub ↗</a></div></div>'+
+    '</div>'+
+    '<div class="sec-head" style="margin-top:60px"><div><div class="eyebrow">Build log</div><h2>Project <em>writing</em></h2></div></div>'+
+    '<div class="grid g3">'+state.articles.filter(function(a){return a.category==="Business & Projects";}).slice(0,3).map(articleCard).join("")+'</div>'+
+  '</div></section>';
+}
+function viewWriting(){
+  return pageHero("Writing & Insights","The MHARVEL <em>publication</em>","Longer articles, opinions, research notes, market breakdowns and personal perspectives. Starter editorial pieces are labelled as such; new writing is published here and discussed on X.")+
+  '<section class="block" style="padding-top:36px"><div class="wrap">'+
+    '<div class="filters"><button class="chip wfilter on" data-cat="All">All</button>'+
+    CATEGORIES.map(function(c){return '<button class="chip wfilter" data-cat="'+esc(c)+'">'+esc(c)+'</button>';}).join("")+
+    '<input class="search" id="wsearch" type="search" placeholder="Search articles, tags…" aria-label="Search articles"></div>'+
+    '<div class="grid g3" id="wgrid"></div><p id="wempty" style="color:var(--muted);display:none">No articles match that filter yet.</p>'+
+  '</div></section>';
+}
+function viewArticle(id){
+  var a=state.articles.filter(function(x){return x.id===id;})[0];
+  if(!a)return '<div class="reader"><a class="back-link" href="#/writing">← All writing</a><h1>Article not found</h1><p class="standfirst">It may have been unpublished. Browse the latest writing instead.</p></div>';
+  var more=state.articles.filter(function(x){return x.id!==id;}).slice(0,3);
+  return '<article class="reader"><a class="back-link" href="#/writing">← All writing</a>'+
+    '<div class="art-meta" style="margin-top:18px"><span class="cat">'+esc(a.category)+'</span><span>'+esc(a.date||"")+'</span><span>By Jordan · MHARVEL</span></div>'+
+    '<h1>'+esc(a.title)+'</h1><p class="standfirst">'+esc(a.excerpt)+'</p>'+
+    (a.image?'<img class="hero-img" src="'+esc(a.image)+'" alt="">':"")+
+    '<div class="body" style="margin-top:28px">'+(a.body||[]).map(function(p){return '<p>'+esc(p)+'</p>';}).join("")+'</div>'+
+    (a.tags&&a.tags.length?'<div class="tags">'+a.tags.map(function(t){return '<span class="tag">#'+esc(t)+'</span>';}).join("")+'</div>':"")+
+    '<div class="notice blue" style="margin-top:36px"><b>Join the discussion.</b> Articles are debated on X at <a href="'+X_URL+'" target="_blank" rel="noopener">@ProjectedWealth</a>. Educational content only — not investment advice.</div>'+
+    '</article><section class="block alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Keep reading</div><h2>More <em>insights</em></h2></div></div><div class="grid g3">'+more.map(articleCard).join("")+'</div></div></section>';
+}
+function viewContact(){
+  return pageHero("Contact","Start a <em>conversation</em>","Business enquiries, collaboration opportunities, professional connections and serious debate. The fastest route is X; the form below composes a message you can send via your own mail app or copy into a DM.")+
+  '<section class="block" style="padding-top:40px"><div class="wrap"><div class="grid g2" style="align-items:start;gap:40px"><div>'+
+    '<div class="grid" style="gap:16px">'+
+    '<a class="card" href="'+X_URL+'" target="_blank" rel="noopener"><div class="num">PRIMARY ROUTE</div><h3>𝕏 Message on X</h3><p>@ProjectedWealth — Jordan | ProjectedWealth. Follow, reply, or send a DM for business and collaboration enquiries.</p><div class="go">Open X profile ↗</div></a>'+
+    '<a class="card" href="'+GH_URL+'" target="_blank" rel="noopener"><div class="num">CODE & PROJECTS</div><h3>GitHub — Mharvel2</h3><p>Backend, Web3 and technology work.</p><div class="go">Open GitHub ↗</div></a>'+
+    '<div class="card"><div class="num">COMMUNITY</div><h3>Traders\u2019 Haven (Telegram)</h3><p>The trading community runs on Telegram alongside X. Ask on X for the current community route — no unverified invite links are published here.</p></div>'+
+    '<div class="notice blue"><b>About email:</b> no public email address is listed on this site, so the form does not pretend to send one. It prepares your message for your own mail app (add the recipient there) or for copying into an X DM, and can save a copy to the local Admin inbox on this device.</div>'+
+    '</div></div>'+
+    '<div class="form-card"><h2 style="margin:0 0 6px;font-size:1.45rem">Compose an enquiry</h2><p style="color:var(--muted);margin:0 0 22px;font-size:.94rem">Fill this in, then choose how to send it. Nothing is transmitted by this page itself.</p>'+
+    '<form id="contact-form">'+
+      '<div class="field"><label for="c-name">Your name</label><input id="c-name" type="text" autocomplete="name" required placeholder="Full name"></div>'+
+      '<div class="field"><label for="c-email">Your email <span class="hint">(so Jordan can reply)</span></label><input id="c-email" type="email" autocomplete="email" required placeholder="you@example.com"></div>'+
+      '<div class="field"><label for="c-topic">Topic</label><select id="c-topic"><option>Business enquiry</option><option>Collaboration opportunity</option><option>Professional / work opportunity</option><option>Markets & trading discussion</option><option>Politics & economy debate</option><option>Engineering & technology</option><option>Other</option></select></div>'+
+      '<div class="field"><label for="c-msg">Message</label><textarea id="c-msg" required placeholder="What would you like to discuss? Context helps: who you are, what you propose, and any timeline."></textarea></div>'+
+      '<div class="cta-row"><button class="btn primary" type="submit">Open in my mail app</button><button class="btn" type="button" id="c-copy">Copy message</button><button class="btn ghost" type="button" id="c-save">Save to local inbox</button></div>'+
+      '<div class="status" id="c-status" role="status"></div>'+
+    '</form></div>'+
+  '</div></div></section>';
+}
+function viewAdmin(){
+  return pageHero("Admin · CMS preview","Manage <em>MHARVEL</em> content","This is an in-browser CMS preview: articles, biography and enquiries are stored locally on this device (localStorage) and can be exported as JSON. Production multi-device publishing needs the hosting/CMS setup listed at the bottom of this page.")+
+  '<section class="block" style="padding-top:36px"><div class="wrap">'+
+  '<div class="notice" style="margin-bottom:28px"><b>Local preview — read this first.</b> Changes here persist only in this browser on this device and are not published to other visitors. Export JSON regularly as your backup. There is no password on this preview because there is no server to protect; production admin must sit behind real authentication (see setup checklist below).</div>'+
+  '<div class="admin-grid"><div class="form-card"><h2 style="margin:0 0 18px;font-size:1.35rem" id="a-form-title">New article</h2>'+
+  '<form id="article-form"><input type="hidden" id="a-id">'+
+    '<div class="field"><label for="a-title">Title</label><input id="a-title" type="text" required placeholder="Article title"></div>'+
+    '<div class="field"><label for="a-cat">Category</label><select id="a-cat">'+CATEGORIES.map(function(c){return '<option>'+esc(c)+'</option>';}).join("")+'</select></div>'+
+    '<div class="field"><label for="a-tags">Tags <span class="hint">(comma separated)</span></label><input id="a-tags" type="text" placeholder="xauusd, liquidity, education"></div>'+
+    '<div class="field"><label for="a-image">Image URL <span class="hint">(optional)</span></label><input id="a-image" type="url" placeholder="https://…"></div>'+
+    '<div class="field"><label for="a-date">Date label</label><input id="a-date" type="text" placeholder="e.g. 18 Dec 2026"></div>'+
+    '<div class="field"><label for="a-excerpt">Excerpt / standfirst</label><textarea id="a-excerpt" style="min-height:84px" required placeholder="One or two sentences that earn the click, honestly."></textarea></div>'+
+    '<div class="field"><label for="a-body">Body <span class="hint">(blank line = new paragraph)</span></label><textarea id="a-body" style="min-height:220px" required placeholder="Write the article…"></textarea></div>'+
+    '<label class="check-row"><input type="checkbox" id="a-featured" aria-label="Feature this article"> Feature this article</label>'+
+    '<div class="cta-row" style="margin-top:14px"><button class="btn primary" type="submit">Save article</button><button class="btn ghost" type="button" id="a-clear">Clear / new</button></div>'+
+    '<div class="status" id="a-status" role="status"></div></form>'+
+  '<hr style="border:none;border-top:1px solid var(--line);margin:30px 0">'+
+  '<h2 style="margin:0 0 6px;font-size:1.35rem">Biography</h2><p style="color:var(--muted);font-size:.92rem;margin:0 0 14px">Shown in the home hero and About page.</p>'+
+  '<div class="field"><textarea id="bio-text" style="min-height:120px">'+esc(state.bio)+'</textarea></div>'+
+  '<button class="btn" id="bio-save" type="button">Save biography</button><div class="status" id="bio-status" role="status"></div>'+
+  '</div><div>'+
+  '<h2 style="margin:0 0 16px;font-size:1.35rem">Articles ('+state.articles.length+')</h2><div class="admin-list" id="admin-articles"></div>'+
+  '<h2 style="margin:34px 0 16px;font-size:1.35rem">Contact enquiries ('+state.enquiries.length+')</h2><div class="admin-list" id="admin-enquiries"></div>'+
+  '<h2 style="margin:34px 0 16px;font-size:1.35rem">Backup & transfer</h2><div class="card">'+
+    '<p style="margin-bottom:16px">Export everything (articles, biography, enquiries) as JSON, or import a previous export. This is also the migration path into a production CMS.</p>'+
+    '<div class="cta-row"><button class="btn" id="export-btn" type="button">Export JSON</button><label class="btn ghost" for="import-file" style="cursor:pointer">Import JSON</label><input id="import-file" type="file" aria-label="Import CMS JSON file" accept="application/json" style="position:absolute;left:-9999px"><button class="btn ghost" id="reset-btn" type="button">Reset to starter content</button></div>'+
+    '<div class="status" id="io-status" role="status"></div></div>'+
+  '</div></div>'+
+
+  '<div style="margin-top:64px"><div class="sec-head"><div><div class="eyebrow">Production setup</div><h2>What going live <em>requires</em></h2></div><p>Nothing below is purchased or connected without Jordan\u2019s approval. These are the exact credentials and decisions needed.</p></div>'+
+  '<div class="grid g2" style="align-items:start">'+
+    '<div class="card"><h3 style="margin-top:0">Credentials & decisions needed</h3><ul class="checklist">'+
+      '<li><span><b>Domain + hosting</b> — chosen domain name and a host (e.g. Vercel/Netlify/Cloudflare Pages) for the production site, sitemap.xml and robots.txt.</span></li>'+
+      '<li><span><b>Production CMS</b> — pick one: Sanity (hosted, generous free tier), Decap CMS (Git-based, free), or similar. This replaces localStorage with authenticated, multi-device publishing and image uploads.</span></li>'+
+      '<li><span><b>X integration</b> — the public timeline embed is already wired. For automatic featured-post syncing, an X API bearer token from a developer account is required; it must live server-side, never in page code.</span></li>'+
+      '<li><span><b>Analytics ID</b> — e.g. a GA4 measurement ID or Plausible domain, added only with approval.</span></li>'+
+      '<li><span><b>Contact delivery</b> — a public contact email or a form service (e.g. Formspree) so enquiries arrive by email instead of the local inbox.</span></li>'+
+      '<li><span><b>GitHub</b> — repository <span class="mono">mharvel-personal-website</span> under Mharvel2 to hold production source, README and deployment config.</span></li>'+
+    '</ul></div>'+
+    '<div><div class="card"><h3 style="margin-top:0">robots.txt <button class="small-btn copy-code" data-target="robots-code" type="button" style="float:right">Copy</button></h3>'+
+    '<pre id="robots-code">User-agent: *\nAllow: /\n\nSitemap: https://YOUR-DOMAIN/sitemap.xml</pre>'+
+    '<h3>sitemap.xml <button class="small-btn copy-code" data-target="sitemap-code" type="button" style="float:right">Copy</button></h3>'+
+    '<pre id="sitemap-code">&lt;?xml version="1.0" encoding="UTF-8"?&gt;\n&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/&lt;/loc&gt;&lt;/url&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/about&lt;/loc&gt;&lt;/url&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/markets&lt;/loc&gt;&lt;/url&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/politics-economy&lt;/loc&gt;&lt;/url&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/engineering-technology&lt;/loc&gt;&lt;/url&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/business-projects&lt;/loc&gt;&lt;/url&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/writing&lt;/loc&gt;&lt;/url&gt;\n  &lt;url&gt;&lt;loc&gt;https://YOUR-DOMAIN/contact&lt;/loc&gt;&lt;/url&gt;\n&lt;/urlset&gt;</pre>'+
+    '<p style="color:var(--muted);font-size:.9rem">SEO already in this page: meta title/description, Open Graph, Twitter card and Person structured data (JSON-LD) with X and GitHub profiles. On the production host, hash routes become clean URLs as shown above.</p></div></div>'+
+  '</div></div>'+
+  '</div></section>';
+}
+/* ============ interactions ============ */
+function setStatus(el,msg,kind){if(!el)return;el.textContent=msg;el.className="status show "+(kind||"ok");}
+function copyText(text,el,msg){
+  function done(){setStatus(el,msg||"Copied to clipboard.","ok");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){setStatus(el,"Copy failed — select and copy manually.","info");}document.body.removeChild(ta);}
+}
+function initHome(){
+  var items=["XAUUSD","BTC","FOREX","NIGERIA","CENTRAL BANKS","GEOPOLITICS","CIVIL ENGINEERING","BIM","WEB3","AI BUSINESS","PURE PRICE ACTION","NO NOISE"];
+  var half=items.map(function(t){return "<span><b>◆</b> "+t+"</span>";}).join("");
+  var tk=document.getElementById("ticker");if(tk)tk.innerHTML=half+half;
+  if(window.twttr&&window.twttr.widgets){window.twttr.widgets.load();}
+  else{var s=document.createElement("script");s.src="https://platform.twitter.com/widgets.js";s.async=true;s.charset="utf-8";document.body.appendChild(s);}
+}
+function initMarkets(){
+  var panel=document.getElementById("concept-panel");if(!panel)return;
+  function show(i){var c=CONCEPTS[i];
+    panel.innerHTML='<div><span class="badge blue">'+esc(c[0])+'</span><h3 style="margin-top:14px">'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p></div><div>'+chartSVG()+'<p class="schematic">'+esc(c[3])+' · SCHEMATIC, NOT MARKET DATA</p></div>';
+    document.querySelectorAll(".concept-tab").forEach(function(b,j){b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i);});
+  }
+  document.querySelectorAll(".concept-tab").forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.i);});});
+  show(0);
+}
+function initWriting(){
+  var grid=document.getElementById("wgrid"),empty=document.getElementById("wempty"),search=document.getElementById("wsearch"),cat="All";
+  function render(){
+    var q=(search.value||"").toLowerCase();
+    var list=state.articles.filter(function(a){
+      return (cat==="All"||a.category===cat)&&(!q||(a.title+" "+a.excerpt+" "+(a.tags||[]).join(" ")).toLowerCase().indexOf(q)>-1);
+    });
+    grid.innerHTML=list.map(articleCard).join("");
+    empty.style.display=list.length?"none":"block";
+  }
+  document.querySelectorAll(".wfilter").forEach(function(b){b.addEventListener("click",function(){
+    cat=b.dataset.cat;document.querySelectorAll(".wfilter").forEach(function(x){x.classList.toggle("on",x===b);});render();
+  });});
+  search.addEventListener("input",render);render();
+}
+function initContact(){
+  var form=document.getElementById("contact-form");if(!form)return;
+  var status=document.getElementById("c-status");
+  function compose(){
+    var name=document.getElementById("c-name").value.trim(),email=document.getElementById("c-email").value.trim(),
+        topic=document.getElementById("c-topic").value,msg=document.getElementById("c-msg").value.trim();
+    return {name:name,email:email,topic:topic,msg:msg,
+      subject:"[MHARVEL] "+topic+" — "+name,
+      body:"Hello Jordan,\n\n"+msg+"\n\n— "+name+"\nReply to: "+email+"\nTopic: "+topic};
+  }
+  function valid(c){if(!c.name||!c.email||!c.msg){setStatus(status,"Please add your name, email and a message first.","info");return false;}return true;}
+  form.addEventListener("submit",function(e){e.preventDefault();var c=compose();if(!valid(c))return;
+    var ml=document.createElement("a");ml.href="mailto:?subject="+encodeURIComponent(c.subject)+"&body="+encodeURIComponent(c.body);document.body.appendChild(ml);ml.click();ml.remove();
+    setStatus(status,"Your mail app should open with the message ready — add Jordan\u2019s address there, or copy the message into an X DM instead.","info");});
+  document.getElementById("c-copy").addEventListener("click",function(){var c=compose();if(!valid(c))return;
+    copyText(c.subject+"\n\n"+c.body,status,"Message copied — paste it into an X DM to @ProjectedWealth.");});
+  document.getElementById("c-save").addEventListener("click",function(){var c=compose();if(!valid(c))return;
+    state.enquiries.unshift({name:c.name,email:c.email,topic:c.topic,message:c.msg,at:new Date().toLocaleString()});saveState();
+    setStatus(status,"Saved to the local Admin inbox on this device. To reach Jordan, also send it via X or your mail app.","ok");});
+}
+function renderAdminLists(){
+  var list=document.getElementById("admin-articles");if(!list)return;
+  list.innerHTML=state.articles.map(function(a){
+    return '<div class="admin-item"><h4>'+esc(a.title)+'</h4><p>'+esc(a.category)+' · '+esc(a.date||"")+(a.featured?" · ★ Featured":"")+'</p>'+
+    '<div class="row"><button class="small-btn" data-act="edit" data-id="'+esc(a.id)+'">Edit</button>'+
+    '<button class="small-btn'+(a.featured?" on":"")+'" data-act="feature" data-id="'+esc(a.id)+'">'+(a.featured?"★ Featured":"Feature")+'</button>'+
+    '<a class="small-btn" style="display:inline-flex;align-items:center" href="#/writing/'+esc(a.id)+'">View</a>'+
+    '<button class="small-btn danger" data-act="delete" data-id="'+esc(a.id)+'">Delete</button></div></div>';
+  }).join("")||'<p style="color:var(--muted)">No articles yet.</p>';
+  var enq=document.getElementById("admin-enquiries");
+  enq.innerHTML=state.enquiries.map(function(e,i){
+    return '<div class="admin-item"><h4>'+esc(e.topic)+' — '+esc(e.name)+'</h4><p>'+esc(e.email)+' · '+esc(e.at||"")+'</p><p style="color:var(--muted);margin-top:8px">'+esc(e.message)+'</p>'+
+    '<div class="row"><button class="small-btn danger" data-enq="'+i+'">Delete enquiry</button></div></div>';
+  }).join("")||'<p style="color:var(--muted)">No enquiries saved on this device yet. Enquiries saved from the contact form appear here.</p>';
+  list.querySelectorAll("[data-act]").forEach(function(b){b.addEventListener("click",function(){
+    var id=b.dataset.id,a=state.articles.filter(function(x){return x.id===id;})[0];if(!a)return;
+    if(b.dataset.act==="edit"){
+      document.getElementById("a-id").value=a.id;document.getElementById("a-title").value=a.title;
+      document.getElementById("a-cat").value=a.category;document.getElementById("a-tags").value=(a.tags||[]).join(", ");
+      document.getElementById("a-image").value=a.image||"";document.getElementById("a-date").value=a.date||"";
+      document.getElementById("a-excerpt").value=a.excerpt;document.getElementById("a-body").value=(a.body||[]).join("\n\n");
+      document.getElementById("a-featured").checked=!!a.featured;
+      document.getElementById("a-form-title").textContent="Edit article";
+      document.getElementById("a-title").focus();window.scrollTo({top:0,behavior:"smooth"});
+    }else if(b.dataset.act==="feature"){a.featured=!a.featured;saveState();renderAdminLists();}
+    else if(b.dataset.act==="delete"){
+      if(b.dataset.confirm){state.articles=state.articles.filter(function(x){return x.id!==id;});saveState();renderAdminLists();}
+      else{b.dataset.confirm="1";b.textContent="Tap again to confirm delete";}
+    }
+  });});
+  enq.querySelectorAll("[data-enq]").forEach(function(b){b.addEventListener("click",function(){
+    state.enquiries.splice(+b.dataset.enq,1);saveState();renderAdminLists();
+  });});
+}
+function initAdmin(){
+  renderAdminLists();
+  var form=document.getElementById("article-form");if(!form)return;
+  var status=document.getElementById("a-status");
+  function clearForm(){form.reset();document.getElementById("a-id").value="";document.getElementById("a-form-title").textContent="New article";}
+  document.getElementById("a-clear").addEventListener("click",clearForm);
+  form.addEventListener("submit",function(e){e.preventDefault();
+    var id=document.getElementById("a-id").value||slugify(document.getElementById("a-title").value);
+    var art={id:id,title:document.getElementById("a-title").value.trim(),category:document.getElementById("a-cat").value,
+      tags:document.getElementById("a-tags").value.split(",").map(function(t){return t.trim();}).filter(Boolean),
+      image:document.getElementById("a-image").value.trim(),date:document.getElementById("a-date").value.trim()||new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),
+      excerpt:document.getElementById("a-excerpt").value.trim(),
+      body:document.getElementById("a-body").value.split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean),
+      featured:document.getElementById("a-featured").checked};
+    var idx=state.articles.findIndex(function(x){return x.id===id;});
+    if(idx>-1)state.articles[idx]=art;else state.articles.unshift(art);
+    saveState();renderAdminLists();clearForm();
+    setStatus(status,"Article saved locally. It now appears in Writing on this device — export JSON to back it up.","ok");
+  });
+  document.getElementById("bio-save").addEventListener("click",function(){
+    state.bio=document.getElementById("bio-text").value.trim()||DEFAULT_BIO;saveState();
+    setStatus(document.getElementById("bio-status"),"Biography saved locally.","ok");
+  });
+  document.getElementById("export-btn").addEventListener("click",function(){
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mharvel-cms-export.json";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    setStatus(document.getElementById("io-status"),"Export downloaded.","ok");
+  });
+  document.getElementById("import-file").addEventListener("change",function(e){
+    var f=e.target.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var s=JSON.parse(r.result);if(!s.articles)throw new Error("bad file");
+      state={articles:s.articles,bio:s.bio||DEFAULT_BIO,enquiries:s.enquiries||[]};saveState();route();
+    }catch(err){setStatus(document.getElementById("io-status"),"That file could not be imported — it is not a MHARVEL CMS export.","info");}};
+    r.readAsText(f);
+  });
+  var resetBtn=document.getElementById("reset-btn");
+  resetBtn.addEventListener("click",function(){
+    if(resetBtn.dataset.confirm){state={articles:JSON.parse(JSON.stringify(SEED_ARTICLES)),bio:DEFAULT_BIO,enquiries:[]};saveState();route();}
+    else{resetBtn.dataset.confirm="1";resetBtn.textContent="Tap again to confirm reset";}
+  });
+  document.querySelectorAll(".copy-code").forEach(function(b){b.addEventListener("click",function(){
+    copyText(document.getElementById(b.dataset.target).textContent,null);
+    b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy";},1800);
+  });});
+}
+/* ============ router ============ */
+var TITLES={home:"MHARVEL — Markets. Engineering. Ideas. Perspectives.",about:"About Jordan — MHARVEL",markets:"Markets & Trading · MHARVELFX — Pure Price Action. No Noise.",politics:"Politics & Economy — MHARVEL",engineering:"Engineering & Technology — MHARVEL",business:"Business & Projects — MHARVEL",writing:"Writing & Insights — MHARVEL",contact:"Contact — MHARVEL",admin:"Admin / CMS preview — MHARVEL"};
+function route(){
+  var hash=(location.hash||"#/home").replace(/^#\//,"");
+  var parts=hash.split("/"),page=parts[0]||"home",arg=parts[1];
+  var main=document.getElementById("main"),html="",init=null;
+  if(page==="home"){html=viewHome();init=initHome;}
+  else if(page==="about")html=viewAbout();
+  else if(page==="markets"){html=viewMarkets();init=initMarkets;}
+  else if(page==="politics")html=viewPolitics();
+  else if(page==="engineering")html=viewEngineering();
+  else if(page==="business")html=viewBusiness();
+  else if(page==="writing"&&arg)html=viewArticle(decodeURIComponent(arg));
+  else if(page==="writing"){html=viewWriting();init=initWriting;}
+  else if(page==="contact"){html=viewContact();init=initContact;}
+  else if(page==="admin"){html=viewAdmin();init=initAdmin;}
+  else{html=viewHome();init=initHome;page="home";}
+  main.innerHTML=html;
+  document.title=TITLES[page]||TITLES.home;
+  document.getElementById("mainnav").innerHTML=navHTML(page);
+  document.getElementById("mainnav").classList.remove("open");
+  document.getElementById("burger").setAttribute("aria-expanded","false");
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+  if(init)init();
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+  }else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});}
+}
+document.getElementById("foot-nav").innerHTML=NAV.map(function(n){return '<a href="#/'+n[0]+'">'+n[1]+'</a>';}).join("");
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("burger").addEventListener("click",function(){
+  var nav=document.getElementById("mainnav"),open=nav.classList.toggle("open");
+  this.setAttribute("aria-expanded",open);
+});
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
