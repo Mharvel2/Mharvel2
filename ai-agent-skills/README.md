@@ -13,6 +13,9 @@ Original, human-gated skills for AI agents, curated by Jordan (Mharvel2). Concep
 - `motion_3d_studio` — catalogue/routing for 38 motion, 3D, CAD, AI-video, editing and audio tools with licence tiers (permissive / GPL-LGPL copyleft / restricted non-commercial); no installer/code/keys (concept: @GMIDave ai-motion-studio list)
 - `web_motion_catalog` — catalogue/routing for 14 web-motion repos (Motion, Anime.js, Lottie, Konva, Two.js, Lume, gifenc, AffectUI, Ola, TweenJS, Shifty) with broken/truncated-link flags and duplicates vs `motion_3d_studio`; no code/keys (concept: @Ethanm876 14 motion repos list)
 
+
+- `skill_discovery_workflow` — default workflow for any skill/tool/MCP link: audit licence/security/deps, install/adapt only safe+approved, test, integrate, publish permitted work (separate repo preferred; collection fallback), maintain catalog; 8-point report
+
 ## Usage
 Copy a `skills/<name>/` folder into your agent skills folder, or read `SKILL.md` and adapt the checklists. No API keys or dependencies required.
 

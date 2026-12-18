@@ -1,0 +1,5 @@
+name: "skill_discovery_workflow"
+title: "Skill Discovery, Installation, Testing and GitHub Publishing"
+description: "Jordan's default workflow for any skill, repository, tool or extension link he sends: inspect and audit licence, security, dependencies and compatibility, install and test only what is safe and approved, publish permitted work to GitHub Mharvel2 with attribution and no secrets or duplicates, and maintain the skills catalog."
+category: "Work and knowledge"
+include_in_prompt: true
