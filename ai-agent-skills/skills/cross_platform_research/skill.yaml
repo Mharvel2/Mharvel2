@@ -1,0 +1,5 @@
+name: "cross_platform_research"
+title: "Cross-Platform Research"
+description: "Multi-stage cross-platform research for Jordan: plan with cutoff date, search returns candidates only, verify before use, claim-and-source ledger, corroborate across platforms, archive only on request. Adapted in concept from Yichen research skills (personal/non-commercial upstream, no copying); no code, API keys, paid APIs or scraping bypass."
+category: "Work and knowledge"
+include_in_prompt: true
