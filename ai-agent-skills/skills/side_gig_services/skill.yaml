@@ -1,0 +1,5 @@
+name: "side_gig_services"
+title: "Side Gig AI Services"
+description: "Package small AI side-gig services for Jordan using rembg background removal, presentation generation, Whisper transcription, MarkItDown document conversion, OCR and Metabase dashboards concepts, with honest pricing QA and no installs keys or spending without approval."
+category: "Work and knowledge"
+include_in_prompt: true

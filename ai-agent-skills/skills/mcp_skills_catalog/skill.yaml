@@ -1,0 +1,5 @@
+name: "mcp_skills_catalog"
+title: "MCP Skills Catalog"
+description: "Catalogue and audit MCP servers and agent skills, classify adopt adapt reference defer skip, check licence security data egress and cost, without installing third-party code or API keys. Duplicate of earlier 8-skills list handled by extending existing catalog."
+category: "Work and knowledge"
+include_in_prompt: true

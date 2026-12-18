@@ -1,0 +1,5 @@
+name: "video_catalog_probe"
+title: "Video Catalog and Reverse Probe"
+description: "Catalogue video-generation models/tools, reverse-probe a reference video into prompt, shots and settings, and pick the cheapest fit for Jordan gadgets, clinic and social video without paid APIs or code installs."
+category: "Work and knowledge"
+include_in_prompt: true

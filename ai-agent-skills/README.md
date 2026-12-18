@@ -1,18 +1,19 @@
-# Agent Evolution Skills
+# AI Agent Skills
 
-Original, human-gated self-improvement skills for AI agents: find-skills checklist, active learning, operations self-check, memory curation, error avoidance, and a gated self-evolution loop.
+Original, human-gated skills for AI agents, curated by Jordan (Mharvel2). Concepts are adapted in original words from public discussions; no third-party code, datasets or skill files are copied. Check upstream licences before reusing any upstream project.
 
-## Features
-- Audit before install; adopt/adapt/reference/defer/skip classification
-- Licence and security guardrails; no autonomous self-modification, spending, or account creation
-- Memory hygiene with provenance, expiry, and human approval
-- Error register and pre/post-flight checks
+## Skills
+- `agent_evolution` — find-skills, active learning, operations self-check, memory curation, error avoidance, gated self-evolution
+- `video_catalog_probe` — video model shortlist and reverse-probing a reference video into prompt/shots/settings
+- `mcp_skills_catalog` — audit MCP servers/skills: licence, security, data egress, cost; adopt/adapt/reference/defer/skip
+- `google_agent_dev` — Google Gemini/ADK/Vertex/AI Studio/Firebase/BigQuery concepts, reference-first, no keys/spending without approval
+- `side_gig_services` — package rembg, presentation, Whisper transcription, MarkItDown, OCR and Metabase dashboard services honestly
 
 ## Usage
-Copy `skills/agent_evolution/` into your agent skills folder, or read `SKILL.md` and adapt the checklists to your workflow. No API keys or dependencies required.
+Copy a `skills/<name>/` folder into your agent skills folder, or read `SKILL.md` and adapt the checklists. No API keys or dependencies required.
 
-## Attribution
-Concepts were inspired by public agent-evolution discussions and curated lists (including EvoMap/awesome-agent-evolution). All text here is original; no third-party code or skill files are copied. Check upstream licences before reusing any upstream project.
+## Guardrails
+Audit before install. No autonomous self-modification, spending, account creation, stealth scraping, voice cloning, or auto-apply/post/trade bots. Human approval for installs, keys and publishing.
 
 ## Licence
 MIT — see LICENSE.
