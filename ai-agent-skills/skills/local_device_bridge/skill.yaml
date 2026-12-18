@@ -1,0 +1,5 @@
+name: "local_device_bridge"
+title: "Local Device Bridge"
+description: "Route requests to reach Jordan's own computers/files/local coding agents safely: Muse device pairing and approved connectors first, MuseLink-class local bridges (tokens, tunnels, file/command access) concept-only and approval-gated, never installed without explicit device/scope approval. Adapted in concept from Aenvo/MuseLink (MIT); no code, tokens or tunnels installed."
+category: "Work and knowledge"
+include_in_prompt: true
