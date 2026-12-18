@@ -28,3 +28,5 @@ Audit before install. No autonomous self-modification, spending, account creatio
 
 ## Licence
 MIT — see LICENSE.
+
+- `darwin_skill_evolution` — skill checkup/evolution: E0 health, rubric, blind A/B keep-or-revert, checkpoints, no delete without approval (concept: alchaincyf/darwin-skill, MIT)

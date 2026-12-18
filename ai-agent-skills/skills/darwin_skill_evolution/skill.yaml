@@ -1,0 +1,5 @@
+name: "darwin_skill_evolution"
+title: "Darwin Skill Evolution"
+description: "Check up all Jordan custom skills, score routing/workflow/failure modes, recommend delete merge or evolve, and improve one skill at a time with blind A/B test prompts, keep only measurable wins, rollback regressions, human checkpoints, no deletion without Jordan approval. Adapted in concept from alchaincyf/darwin-skill MIT, no code copied."
+category: "Work and knowledge"
+include_in_prompt: true
