@@ -1,20 +1,16 @@
-# AI Agent Skills
+👋 Hi, I'm Chukwuneme Marvellous (Justmharvel)
+🎯 Web3 Enthusiast | 💻 Backend Developer | 💹 Technical Analyst | 📐 Civil Engineer-in-Training
+🚀 What I Do
+💹 Trade Forex & Crypto using Price Action + ICT concepts
 
-Original, human-gated skills for AI agents, curated by Jordan (Mharvel2). Concepts are adapted in original words from public discussions; no third-party code, datasets or skill files are copied. Check upstream licences before reusing any upstream project.
+🎓 Mentor traders on psychology, risk management, and strategy
 
-## Skills
-- `agent_evolution` — find-skills, active learning, operations self-check, memory curation, error avoidance, gated self-evolution
-- `video_catalog_probe` — video model shortlist and reverse-probing a reference video into prompt/shots/settings
-- `mcp_skills_catalog` — audit MCP servers/skills: licence, security, data egress, cost; adopt/adapt/reference/defer/skip
-- `google_agent_dev` — Google Gemini/ADK/Vertex/AI Studio/Firebase/BigQuery concepts, reference-first, no keys/spending without approval
-- `side_gig_services` — package rembg, presentation, Whisper transcription, MarkItDown, OCR and Metabase dashboard services honestly
-- `image_first_shot` — 7-slot image prompts, fix one slot per retry, CHANGE/ADAPT/PRESERVE edits (concept: okapi-fukugyo/first-shot, MIT)
+🛠️ Build Web3 projects, manage communities & lead ambassador roles
 
-## Usage
-Copy a `skills/<name>/` folder into your agent skills folder, or read `SKILL.md` and adapt the checklists. No API keys or dependencies required.
+🔧 Backend developer focused on Node.js, Express, MongoDB & APIs
+🛠️ Tech & Tools I Use
+Programming: JavaScript, TypeScript, Python
 
-## Guardrails
-Audit before install. No autonomous self-modification, spending, account creation, stealth scraping, voice cloning, or auto-apply/post/trade bots. Human approval for installs, keys and publishing.
+Backend: Node.js, Express.js, MongoDB, PostgreSQL
 
-## Licence
-MIT — see LICENSE.
+Web3: Solidity, Hardhat, MetaMask, Ethers.js
