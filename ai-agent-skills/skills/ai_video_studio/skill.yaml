@@ -1,0 +1,5 @@
+name: "ai_video_studio"
+title: "AI Video Studio"
+description: "Run a safe 12-stage AI video studio pipeline for Jordan gadgets, clinic demo and X/Telegram: brief, research, hook, script, storyboard, assets, segment generation, voice, edit, QC frames, export variants and publish/learn, with Nuwa, Scrapling, Concat and last30days as reference-only duplicates and no code installs or paid APIs without approval."
+category: "Work and knowledge"
+include_in_prompt: true
