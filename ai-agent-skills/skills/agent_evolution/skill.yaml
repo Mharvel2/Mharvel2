@@ -1,0 +1,5 @@
+name: "agent_evolution"
+title: "Agent Evolution"
+description: "Safe self-improvement: find-skills, active learning, operations self-check, memory curator, error avoidance, gated self-evolution, multi-agent and evaluation loops with licence/security guardrails."
+category: "Work and knowledge"
+include_in_prompt: true
