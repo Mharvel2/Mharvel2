@@ -18,6 +18,8 @@ Original, human-gated skills for AI agents, curated by Jordan (Mharvel2). Concep
 - `local_device_bridge` — route own-computer/file/local-agent access safely: device pairing + approved connectors first, MuseLink-class bridges (tokens/tunnels/file+command access) concept-only, high-privilege approval gates, no code/tokens installed (concept: Aenvo/MuseLink, MIT)
 - `skill_discovery_workflow` — default workflow for any skill/tool/MCP link: audit licence/security/deps, install/adapt only safe+approved, test, integrate, publish permitted work (separate repo preferred; collection fallback), maintain catalog; 8-point report
 
+- `design_assets_catalog` — catalogue/routing for design-asset tools (fonts, icons, illustrations, stock, mockups, palettes, UI kits, AI/map/audio/3D assets) with per-asset licence flags; no code/fonts/downloads (concept: @AKhomssi 12 design tools list, exact names unverified)
+
 ## Usage
 Copy a `skills/<name>/` folder into your agent skills folder, or read `SKILL.md` and adapt the checklists. No API keys or dependencies required.
 
