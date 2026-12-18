@@ -83,6 +83,6 @@ Duplicates already covered — do not reinstall: rembg + Whisper concepts → `s
 4. QC frames/meshes: consistency, text, geometry sanity, licence record for every asset/music/font; label AI/3D renders honestly.
 5. Export platform variants; log cost per usable second and what to reuse.
 
-## Pending lead
+## Related skill
 
-Ethan post https://x.com/Ethanm876/status/2133673100277670322 was sent alongside GMIDave but its contents were not in the handoff/report for this adaptation — **pending parent browser read + audit** per `skill_discovery_workflow`. Nothing from it is installed, adapted or assumed here.
+Ethan post https://x.com/Ethanm876/status/2133673100277670322 (14 web-motion repos) was adapted separately as `web_motion_catalog` on 2026-12-18; Motion Canvas, Manim and Remotion there are duplicates of this catalog — route them here, do not reinstall.

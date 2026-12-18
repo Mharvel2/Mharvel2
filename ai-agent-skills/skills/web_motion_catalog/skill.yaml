@@ -1,0 +1,5 @@
+name: "web_motion_catalog"
+title: "Web Motion Catalog"
+description: "Catalogue and route Ethan 14 web-motion repos (Motion, Anime.js, Lottie, Konva, Two.js, Lume, gifenc, AffectUI, Ola, TweenJS, Shifty) for Jordan gadget, clinic and dashboard UI, with broken/truncated-link flags, duplicates vs motion_3d_studio, and no code, accounts or API keys without approval."
+category: "Work and knowledge"
+include_in_prompt: true

@@ -11,6 +11,7 @@ Original, human-gated skills for AI agents, curated by Jordan (Mharvel2). Concep
 - `image_first_shot` — 7-slot image prompts, fix one slot per retry, CHANGE/ADAPT/PRESERVE edits (concept: okapi-fukugyo/first-shot, MIT)
 - `ai_video_studio` — safe 12-stage AI video pipeline (brief to publish/learn); Nuwa/Scrapling/Concat/last30days reference-only duplicates, no code/keys (concept: @QQTeng 12-tool video studio list)
 - `motion_3d_studio` — catalogue/routing for 38 motion, 3D, CAD, AI-video, editing and audio tools with licence tiers (permissive / GPL-LGPL copyleft / restricted non-commercial); no installer/code/keys (concept: @GMIDave ai-motion-studio list)
+- `web_motion_catalog` — catalogue/routing for 14 web-motion repos (Motion, Anime.js, Lottie, Konva, Two.js, Lume, gifenc, AffectUI, Ola, TweenJS, Shifty) with broken/truncated-link flags and duplicates vs `motion_3d_studio`; no code/keys (concept: @Ethanm876 14 motion repos list)
 
 ## Usage
 Copy a `skills/<name>/` folder into your agent skills folder, or read `SKILL.md` and adapt the checklists. No API keys or dependencies required.
