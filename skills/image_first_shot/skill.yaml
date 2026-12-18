@@ -1,0 +1,5 @@
+name: "image_first_shot"
+title: "Image First Shot"
+description: "Land AI images first try for Jordan gadgets clinic and social: 7-slot prompts, inspect full size, fix one slot per retry, CHANGE ADAPT PRESERVE edits, no text logos or extra elements unless asked."
+category: "Work and knowledge"
+include_in_prompt: true
