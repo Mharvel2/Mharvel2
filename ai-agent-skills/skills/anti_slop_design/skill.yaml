@@ -1,5 +1,5 @@
 name: "anti_slop_design"
 title: "Anti-Slop Design"
-description: "Anti-generic-AI-UI taste gate for Jordan MHARVEL website, clinic demo, gadget pages and dashboards: DESIGN.md first, art direction, purple-gradient ban list, motion intent, screenshot pre-ship audit, plus writing/feed slop gate (AI-tell removal, 35/50 score) for X/Telegram/articles. Adapted concept from BenjaminUIX 14-repo list; no third-party code, brand files or components installed/copied."
+description: "Anti-generic-AI-UI taste gate for Jordan MHARVEL website, clinic demo, gadget pages and dashboards: DESIGN.md first, art direction, purple-gradient ban list, motion intent, screenshot pre-ship audit, plus writing/feed slop gate (AI-tell removal, 35/50 score) for X/Telegram/articles and website prompt-brief gate (structured builder briefs, no copied paid prompts). Adapted concept from BenjaminUIX 14-repo list; no third-party code, brand files or components installed/copied."
 category: "Work and knowledge"
 include_in_prompt: true

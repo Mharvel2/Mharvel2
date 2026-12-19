@@ -42,3 +42,16 @@ Apply before any X/Telegram post, reply, article, job email or clinic copy ships
 4. Voice check vs Jordan register: X/Telegram = simple short everyday English, direct, sometimes playful; professional writing = natural, clear, no inflated claims. Read aloud in head; if it sounds like a press release, redo.
 5. Score 1-10: directness, rhythm, trust (no hype/fake certainty), authenticity, density (value per word). Under 35/50 total = revise before posting. Never use this to disguise fake data, signals or credentials — slop-free is not truth-free.
 6. Feed hygiene (extension concept, manual): when scouting, treat likely-AI engagement bait as low-value: skip generic motivational/AI-reply farms, prefer fresh posts with specifics, evidence or real questions. Do not accuse accounts of AI authorship publicly based on style alone.
+
+## Website prompt-brief gate (added 2026-12-19, nash9_09 post 2133895665759723832)
+X fetch blocked; exact post text not verified, nothing invented. Author identified via public search as Elio Nash, builder of Promptify (promptify.website), a paid library of copy-paste website prompts/templates/backgrounds. Terms (checked 2026-12-19): free items usable by anyone, premium needs subscription/one-time purchase, licence is non-exclusive/non-transferable for own/client projects, redistribution/resale/sublishing prompts or source files as a library is prohibited. Classification: Promptify library/account/subscription = Defer (paid, account, no redistribution; needs Jordan approval + spend decision). Prompt-brief concept = Adapt below, original words. No prompts, templates, backgrounds or source files copied, downloaded or republished.
+
+Before asking any AI builder (or Muse artifact builder) for a website/page, write the brief as a structured prompt, not a vibe:
+1. Job + audience + one primary action (who, what they must do in 5 seconds).
+2. Archetype + DESIGN.md tokens (palette, type, spacing, radius, motion) — from Jordan's own DESIGN.md, never a copied brand/template system.
+3. Section inventory in order, each with real content (no lorem, no invented metrics/reviews/logos; label schematic/demo data).
+4. Component/state list: nav, hero, cards/rows, forms, empty/loading/error/success, mobile menu; every control must work.
+5. Motion budget: max 3 purposeful motions, durations/easing, reduced-motion fallback, mobile performance.
+6. Ban list + constraints: anti-slop ban list above, accessibility (contrast, tap targets), responsive breakpoints, SEO/meta if public.
+7. Acceptance check: screenshot mobile 360 + desktop, ban-list scan, primary action test, fix-by-severity loop (max 2 rebuild rounds, then report blockers honestly).
+Reuse Jordan's own briefs as templates (MHARVEL, clinic, gadget) — his IP, publishable. Never paste paid third-party prompts into skills, repos or client work beyond their licence.
