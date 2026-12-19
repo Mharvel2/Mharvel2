@@ -30,3 +30,5 @@ Audit before install. No autonomous self-modification, spending, account creatio
 MIT — see LICENSE.
 
 - `darwin_skill_evolution` — skill checkup/evolution: E0 health, rubric, blind A/B keep-or-revert, checkpoints, no delete without approval (concept: alchaincyf/darwin-skill, MIT)
+
+- `anti_slop_design` — anti-generic-AI-UI taste gate: DESIGN.md first, art direction, purple-gradient ban list, motion intent, screenshot pre-ship audit; no code/brand files/components copied (concept: @BenjaminUIX 14-repo AI taste list)
