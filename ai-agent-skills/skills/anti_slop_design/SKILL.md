@@ -31,3 +31,14 @@ Items 6,10-14 exact repo identities were not all directly verified from the bloc
 
 ## Guardrails
 No installing third-party design tools/plugins/binaries, copying brand DESIGN.md/components/themes, or paid tiers without Jordan approval. Licence-check every component/asset/font before use, keep attribution. Accessibility and performance beat effects.
+
+## Writing / feed slop gate (added 2026-12-19, stopslopai post 2133951141285097678)
+X fetch blocked; account identified via public search as STOP SLOP (stopslop.tools), a Chrome extension that flags likely AI-written posts on X/LinkedIn/Reddit/articles (mark/collapse/hide, cloud checks to developer servers/OpenRouter, optional user OpenRouter key, broad page access). Related writing concept: hardikpandya/stop-slop (MIT, skill file removing AI tells from prose). Neither installed/copied. Extension = Defer: browser extension install + sending feed text to third-party cloud + optional API key needs Jordan approval and privacy review; a flag is not proof of AI authorship. Writing concept = Adapt below, original words.
+
+Apply before any X/Telegram post, reply, article, job email or clinic copy ships:
+1. Cut tells: throat-clearing openers, "in today's world", delve/leverage/landscape/game-changer, emphasis crutches, vague declaratives, meta-commentary ("here's the thing"), business jargon where plain words work.
+2. Break formula: no binary-contrast cliché ("not X, it's Y" on repeat), no dramatic fragmentation, no rhetorical setup then answer, no rule-of-three filler, vary sentence length like speech.
+3. Human specifics: one concrete detail, number, place or lived observation beats three adjectives. If a sentence could sit under any account, rewrite or delete it.
+4. Voice check vs Jordan register: X/Telegram = simple short everyday English, direct, sometimes playful; professional writing = natural, clear, no inflated claims. Read aloud in head; if it sounds like a press release, redo.
+5. Score 1-10: directness, rhythm, trust (no hype/fake certainty), authenticity, density (value per word). Under 35/50 total = revise before posting. Never use this to disguise fake data, signals or credentials — slop-free is not truth-free.
+6. Feed hygiene (extension concept, manual): when scouting, treat likely-AI engagement bait as low-value: skip generic motivational/AI-reply farms, prefer fresh posts with specifics, evidence or real questions. Do not accuse accounts of AI authorship publicly based on style alone.
