@@ -1,0 +1,5 @@
+name: "video_prompt"
+title: "Video Prompt and Stitching"
+description: "Write six-part AI video prompts with character/product anchors, split long videos into chained segments, QC frames, trim silence, add subtitles and export for Jordan's gadgets, clinic demo and social content, without installing Concat or paid video APIs."
+category: "Work and knowledge"
+include_in_prompt: true
