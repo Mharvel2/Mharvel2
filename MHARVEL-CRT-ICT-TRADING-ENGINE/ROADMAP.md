@@ -4,7 +4,7 @@
 | 1 | Encode CRT rules | DONE | config/crt-rules.json, src/crt-engine.ts, CRT_001 |
 | 2 | Encode ICT + SMC rules | DONE | config/ict-rules.json, smc-rules.json, 9-gate scoring |
 | 3 | Connect Muse image recognition | BUILT, key pending | src/index.ts base64 image -> muse-spark-1.3 @ api.meta.ai/v1; MODEL_API_KEY via secure entry, first live run pending |
-| 4 | Multi-timeframe reasoning | PARTIAL | spec W1/D1/H4+H1+M15/M5/M1 in prompt/config; multi-screenshot packet is the next build |
+| 4 | Multi-timeframe reasoning | DONE v1 | analyseCharts(): D1+H4+H1+M15 in one call, HTF->LTF labelled, lessons injected, conflicts downgrade confidence; XAUUSD-first policy in config |
 | 5 | JSON analysis output | DONE | config/example-output.json + zod schema, discipline rules coded |
 | 6 | Chart-example database | STARTED | examples/ + database/schema.sql; CRT_001, MISTAKE_001; needs volume |
 | 7 | Correction & feedback retrieval | DONE v1 | src/feedback-retrieval.ts loads examples/mistakes, retrieves lessons by instrument/direction |

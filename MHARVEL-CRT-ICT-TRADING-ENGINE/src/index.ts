@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import { validatePacket, type ScreenshotPacket } from "./chart-reader.ts";
 import { scoreSetup, type GateEvidence } from "./market-analyser.ts";
 import { analysisOutputSchema, parseAnalysisOutput, type AnalysisOutput } from "./schema.ts";
+import { loadFeedbackBank, retrieveLessons } from "./feedback-retrieval.ts";
 
 export * from "./chart-reader.ts";
 export * from "./smc-engine.ts";
@@ -102,13 +103,31 @@ function mimeType(imagePath: string): string {
   }
 }
 
-export async function analyseChart(imagePath: string): Promise<AnalysisOutput> {
+export interface ChartShot { timeframe: string; path: string }
+const TF_ORDER = ["W1", "D1", "H4", "H1", "M15", "M5", "M1"];
+
+/** Parse CLI args: TF=path pairs (D1=d.png H4=h4.png ...) or a single bare path. */
+export function parseChartArgs(args: string[]): ChartShot[] {
+  if (!args.length) return [{ timeframe: "UNKNOWN", path: "./chart.png" }];
+  return args.map((a) => {
+    const m = a.match(/^([A-Za-z]\d+)=(.+)$/);
+    return m ? { timeframe: m[1]!.toUpperCase(), path: m[2]! }
+             : { timeframe: "UNKNOWN", path: a };
+  }).sort((x, y) => TF_ORDER.indexOf(x.timeframe) - TF_ORDER.indexOf(y.timeframe));
+}
+
+/**
+ * Multi-screenshot analysis (phase 4): D1+H4+H1+M15 together, one coherent
+ * narrative. Images sent HTF->LTF, each labelled; retrieved lessons injected.
+ * XAUUSD-first: instrument defaults to XAUUSD until the model is perfected there.
+ */
+export async function analyseCharts(shots: ChartShot[], instrument = "XAUUSD"): Promise<AnalysisOutput> {
+  const timeframes = shots.map((s) => s.timeframe);
   if (process.env.MOCK_MODEL === "true") {
-    // Offline mock: returns Jordan's example contract, clearly labelled.
-    // Proves the pipeline (schema validation, output shape) with no key/API call.
-    console.error("[MOCK_MODEL=true] no API call; returning config/example-output.json");
-    return analysisOutputSchema.parse(
+    console.error(`[MOCK_MODEL=true] no API call; ${shots.length} chart(s): ${timeframes.join(", ")}`);
+    const mock = analysisOutputSchema.parse(
       JSON.parse(fs.readFileSync("config/example-output.json", "utf8")));
+    return { ...mock, instrument, timeframes_received: timeframes };
   }
   const apiKey = process.env.MODEL_API_KEY;
   if (!apiKey || apiKey === "your_meta_model_api_key") {
@@ -116,56 +135,44 @@ export async function analyseChart(imagePath: string): Promise<AnalysisOutput> {
       "MODEL_API_KEY is missing or still the placeholder. Put the real key in .env (never commit it).",
     );
   }
-  if (!fs.existsSync(imagePath)) {
-    throw new Error(`Chart image not found: ${imagePath} — usage: npm run dev -- ./chart.png`);
+  for (const shot of shots) {
+    if (!fs.existsSync(shot.path)) {
+      throw new Error(`Chart image not found: ${shot.path} — usage: npm run dev -- D1=d1.png H4=h4.png H1=h1.png M15=m15.png`);
+    }
   }
-
-  const muse = new OpenAI({
-    apiKey,
-    baseURL: "https://api.meta.ai/v1",
-  });
-
-  const image = fs.readFileSync(imagePath);
-  const base64 = image.toString("base64");
-
+  const lessons = retrieveLessons(loadFeedbackBank(), instrument);
+  const muse = new OpenAI({ apiKey, baseURL: "https://api.meta.ai/v1" });
+  const content: ({ type: "text"; text: string } |
+    { type: "image_url"; image_url: { url: string } })[] = [{
+    type: "text",
+    text: `Analyse these ${instrument} charts together using the MHARVELFX CRT + ICT + SMC methodology.
+Timeframes in order: ${timeframes.join(", ")}. Build ONE coherent narrative:
+HTF bias and draw on liquidity first, then intermediate structure, then execution
+confirmation. If timeframes conflict, say so and downgrade confidence.
+Lessons from Jordan's labelled examples and verified corrections:
+${lessons.map((l) => "- " + l).join("\n")}
+Return only the JSON contract. Do not guess unreadable price levels.`,
+  }];
+  for (const shot of shots) {
+    content.push({ type: "text", text: `Chart timeframe: ${shot.timeframe}` });
+    content.push({ type: "image_url", image_url: {
+      url: `data:${mimeType(shot.path)};base64,${fs.readFileSync(shot.path).toString("base64")}` } });
+  }
   const result = await muse.chat.completions.create({
     model: "muse-spark-1.3",
     messages: [
-      {
-        role: "system",
-        content: tradingInstructions,
-      },
-      {
-        role: "user",
-        content: [
-          {
-            type: "text",
-            text: `
-Analyse this chart using the MHARVELFX
-CRT + ICT + SMC methodology.
-
-Return the market narrative, liquidity,
-structure, confirmations and invalidation.
-
-Do not guess unreadable price levels.
-`,
-          },
-          {
-            type: "image_url",
-            image_url: {
-              url: `data:${mimeType(imagePath)};base64,${base64}`,
-            },
-          },
-        ],
-      },
+      { role: "system", content: tradingInstructions },
+      { role: "user", content },
     ],
     temperature: 0.2,
   });
+  const text = result.choices[0]?.message?.content;
+  if (!text) throw new Error("Model returned no analysis content.");
+  return parseAnalysisOutput(text); // throws if shape/rules violated
+}
 
-  const content = result.choices[0]?.message?.content;
-  if (!content) throw new Error("Model returned no analysis content.");
-  const analysis = parseAnalysisOutput(content); // throws if shape/rules violated
-  return analysis;
+export async function analyseChart(imagePath: string): Promise<AnalysisOutput> {
+  return analyseCharts([{ timeframe: "UNKNOWN", path: imagePath }]);
 }
 
 const isMain =
@@ -173,7 +180,7 @@ const isMain =
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (isMain) {
-  analyseChart(process.argv[2] ?? "./chart.png")
+  analyseCharts(parseChartArgs(process.argv.slice(2)))
     .then((a) => console.log(JSON.stringify(a, null, 2)))
     .catch((err: unknown) => {
     console.error(err instanceof Error ? err.message : err);

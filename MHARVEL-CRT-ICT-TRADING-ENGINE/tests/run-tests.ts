@@ -33,4 +33,9 @@ const ev = [
   { title: "Later", country: "USD", date: "2026-12-25T09:00:00+01:00", impact: "High", forecast: "", previous: "" },
 ];
 assert.equal(newsGate(ev, now, 60).length, 1); ok("news gate flags USD high-impact within 60m only");
-console.log(`\n${n}/${n} tests passed`);
+// 8. Multi-screenshot arg parsing, HTF->LTF order (phase 4)
+import { parseChartArgs } from "../src/index.ts";
+const shots = parseChartArgs(["M15=m.png", "D1=d.png", "H4=h4.png", "H1=h1.png"]);
+assert.deepEqual(shots.map((s) => s.timeframe), ["D1", "H4", "H1", "M15"]);
+ok("multi-screenshot args sorted D1,H4,H1,M15");
+console.log(`\n${n}/${n} tests passed (incl. phase 4)`);

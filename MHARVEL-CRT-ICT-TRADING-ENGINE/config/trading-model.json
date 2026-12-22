@@ -203,5 +203,15 @@
     "take_profit",
     "invalidation",
     "confidence_and_evidence"
-  ]
+  ],
+  "instrument_focus": {
+    "primary": "XAUUSD",
+    "policy": "perfect XAUUSD first; extend to EURCAD/BTCUSD/forex/synthetics only after, with per-instrument session/volatility filters",
+    "later": [
+      "EURCAD",
+      "BTCUSD",
+      "forex pairs",
+      "synthetic indices"
+    ]
+  }
 }
