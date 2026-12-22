@@ -1,0 +1,129 @@
+{
+  "crt": {
+    "enabled": true,
+    "referenceCandle": {
+      "timeframe": "H4",
+      "timezone": "Africa/Lagos",
+      "startLocal": "11:00",
+      "endLocal": "15:00",
+      "selection": "The closed H4 candle from 11:00 to 15:00 WAT.",
+      "levels": [
+        "HIGH",
+        "LOW",
+        "MIDPOINT_50_PERCENT"
+      ],
+      "setupWindow": "The immediately following H4 candle.",
+      "timezoneCaveat": "Verify the broker chart/server timezone and H4 candle boundaries. Do not assume chart candles align to WAT without checking."
+    },
+    "bullish": {
+      "sequence": [
+        "mark_reference_h4_high_low_and_midpoint",
+        "price_trades_below_reference_low",
+        "within_two_m15_candles_after_breach_an_m15_candle_closes_back_inside_reference_range",
+        "identify_unbroken_run_of_bearish_m15_candles_driving_into_sweep",
+        "m15_body_closes_above_open_of_first_candle_in_that_bearish_run",
+        "after_cisd_displacement_leaves_bullish_fvg",
+        "price_breaks_nearest_m15_swing_high",
+        "enter_on_fvg_retest_before_midpoint_is_hit"
+      ],
+      "sweep": {
+        "breach": "M15 price trades below reference H4 low.",
+        "reclaim": "An M15 candle closes back inside the reference range within two M15 candles of the breach.",
+        "cancellation": "An H4 candle close below the reference low cancels the setup."
+      },
+      "cisd": {
+        "drive": "Find the unbroken run of bearish M15 candles that drove into the sweep.",
+        "confirmation": "An M15 candle body closes above the open of the first candle in that bearish run.",
+        "wickOnly": "Does not count as confirmation."
+      },
+      "expansion": {
+        "displacement": "After CISD, a displacement candle leaves a bullish FVG.",
+        "structure": "Price breaks the nearest M15 swing high.",
+        "entry": "Enter on the FVG retest.",
+        "stopLoss": "Below the sweep low.",
+        "firstTarget": "Reference range 50% midpoint.",
+        "secondTarget": "Reference H4 high.",
+        "skipCondition": "Skip if price hits the 50% midpoint before the FVG retest entry."
+      }
+    },
+    "bearish": {
+      "mirrorOf": "bullish",
+      "sequence": [
+        "mark_reference_h4_high_low_and_midpoint",
+        "price_trades_above_reference_high",
+        "within_two_m15_candles_after_breach_an_m15_candle_closes_back_inside_reference_range",
+        "identify_unbroken_run_of_bullish_m15_candles_driving_into_sweep",
+        "m15_body_closes_below_open_of_first_candle_in_that_bullish_run",
+        "after_cisd_displacement_leaves_bearish_fvg",
+        "price_breaks_nearest_m15_swing_low",
+        "enter_on_fvg_retest_before_midpoint_is_hit"
+      ],
+      "sweep": {
+        "breach": "M15 price trades above reference H4 high.",
+        "reclaim": "An M15 candle closes back inside the reference range within two M15 candles of the breach.",
+        "cancellation": "An H4 candle close above the reference high cancels the setup."
+      },
+      "cisd": {
+        "drive": "Find the unbroken run of bullish M15 candles that drove into the sweep.",
+        "confirmation": "An M15 candle body closes below the open of the first candle in that bullish run.",
+        "wickOnly": "Does not count as confirmation."
+      },
+      "expansion": {
+        "displacement": "After CISD, a displacement candle leaves a bearish FVG.",
+        "structure": "Price breaks the nearest M15 swing low.",
+        "entry": "Enter on the FVG retest.",
+        "stopLoss": "Above the sweep high.",
+        "firstTarget": "Reference range 50% midpoint.",
+        "secondTarget": "Reference H4 low.",
+        "skipCondition": "Skip if price hits the 50% midpoint before the FVG retest entry."
+      }
+    },
+    "backtest": {
+      "minimumSetupsPerInstrument": 50,
+      "preferredSetupsPerInstrument": 100,
+      "instruments": [
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "includeSpread": true,
+      "keepRulesFixedDuringTest": true,
+      "recordSeparately": [
+        "news_releases",
+        "macro_bias"
+      ],
+      "riskGate": "Do not risk money based on this framework until tested."
+    }
+  },
+  "entry": {
+    "primaryTrigger": "LIQUIDITY_SWEEP_PLUS_CISD",
+    "cisd": {
+      "definition": "See crt.bullish.cisd and crt.bearish.cisd.",
+      "confirmationRule": "M15 BODY close beyond the open of the first candle in the unbroken opposing-colour run that drove into the sweep; wick-only penetration is not confirmation.",
+      "status": "USER_SUPPLIED_TESTABLE_PROPOSAL"
+    },
+    "directionalConditions": "Bullish and bearish rules are mirrored in config/rules.json.",
+    "entryPriceRule": "FVG retest after post-CISD displacement and nearest M15 swing break, provided midpoint has not already been hit.",
+    "stopLossRule": "Beyond the sweep extreme.",
+    "takeProfitRule": "TP1 at reference range midpoint; TP2 at opposite reference range boundary."
+  },
+  "contextOnly": {
+    "concepts": [
+      "BOS",
+      "CHoCH",
+      "MSS",
+      "FVG",
+      "IFVG",
+      "ORDER_BLOCK",
+      "BREAKER_BLOCK",
+      "PREMIUM_DISCOUNT",
+      "EQUAL_HIGHS_LOWS"
+    ],
+    "note": "These are contextual observations unless the user later defines them as mandatory rules."
+  },
+  "risk": {
+    "maxRiskPercent": null,
+    "maxDailyLossPercent": null,
+    "maxOpenPositions": null,
+    "status": "NOT_CONFIGURED"
+  }
+}
