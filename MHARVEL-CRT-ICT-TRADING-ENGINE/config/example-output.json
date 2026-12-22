@@ -1,0 +1,38 @@
+{
+  "instrument": "XAUUSD",
+  "timeframes_received": ["H4", "H1", "M15"],
+  "higher_timeframe_bias": "BEARISH",
+  "crt_analysis": {
+    "reference_candle": "Needs verification",
+    "range_high": null,
+    "range_low": null,
+    "manipulation": "Unconfirmed",
+    "expansion": "Unconfirmed"
+  },
+  "liquidity_analysis": {
+    "buy_side_liquidity": [],
+    "sell_side_liquidity": [],
+    "swept_liquidity": [],
+    "draw_on_liquidity": "Undetermined"
+  },
+  "market_structure": {
+    "bos": [],
+    "choch": [],
+    "mss": [],
+    "displacement": []
+  },
+  "institutional_context": {
+    "fvg": [],
+    "order_blocks": [],
+    "premium_discount": "Undetermined"
+  },
+  "trade_setup": {
+    "direction": "WAIT",
+    "entry_confirmation": "Not confirmed",
+    "stop_loss": null,
+    "take_profit": [],
+    "invalidation": "Await more evidence"
+  },
+  "confidence": "INSUFFICIENT EVIDENCE",
+  "missing_information": []
+}

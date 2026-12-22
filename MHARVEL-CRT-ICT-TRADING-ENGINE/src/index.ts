@@ -7,6 +7,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { validatePacket, type ScreenshotPacket } from "./chart-reader.ts";
 import { scoreSetup, type GateEvidence } from "./market-analyser.ts";
+import { parseAnalysisOutput, type AnalysisOutput } from "./schema.ts";
 
 export * from "./chart-reader.ts";
 export * from "./smc-engine.ts";
@@ -14,6 +15,7 @@ export * from "./ict-engine.ts";
 export * from "./crt-engine.ts";
 export * from "./market-analyser.ts";
 export * from "./feedback-engine.ts";
+export * from "./schema.ts";
 
 export function analyseScreenshot(packet: ScreenshotPacket, evidence: GateEvidence) {
   const missingContext = validatePacket(packet);
@@ -56,6 +58,26 @@ IMPORTANT RULES:
 
 You must explain what supports and contradicts
 the current market narrative.
+
+OUTPUT FORMAT: Return ONLY valid JSON, no markdown fences, exactly this shape:
+{
+  "instrument": string,
+  "timeframes_received": string[],
+  "higher_timeframe_bias": "BULLISH" | "BEARISH" | "NEUTRAL",
+  "crt_analysis": { "reference_candle": string, "range_high": number|null,
+    "range_low": number|null, "manipulation": string, "expansion": string },
+  "liquidity_analysis": { "buy_side_liquidity": [], "sell_side_liquidity": [],
+    "swept_liquidity": [], "draw_on_liquidity": string },
+  "market_structure": { "bos": [], "choch": [], "mss": [], "displacement": [] },
+  "institutional_context": { "fvg": [], "order_blocks": [], "premium_discount": string },
+  "trade_setup": { "direction": "LONG"|"SHORT"|"WAIT"|"NO TRADE",
+    "entry_confirmation": string, "stop_loss": number|null,
+    "take_profit": [], "invalidation": string },
+  "confidence": "HIGH"|"MEDIUM"|"LOW"|"INSUFFICIENT EVIDENCE",
+  "missing_information": string[]
+}
+Unreadable or unconfirmed levels are null or empty arrays. Never invent them.
+WAIT / NO TRADE means stop_loss null. INSUFFICIENT EVIDENCE means direction WAIT.
 `;
 
 function mimeType(imagePath: string): string {
@@ -72,7 +94,7 @@ function mimeType(imagePath: string): string {
   }
 }
 
-export async function analyseChart(imagePath: string): Promise<string> {
+export async function analyseChart(imagePath: string): Promise<AnalysisOutput> {
   const apiKey = process.env.MODEL_API_KEY;
   if (!apiKey || apiKey === "your_meta_model_api_key") {
     throw new Error(
@@ -127,8 +149,9 @@ Do not guess unreadable price levels.
 
   const content = result.choices[0]?.message?.content;
   if (!content) throw new Error("Model returned no analysis content.");
-  console.log(content);
-  return content;
+  const analysis = parseAnalysisOutput(content); // throws if shape/rules violated
+  console.log(JSON.stringify(analysis, null, 2));
+  return analysis;
 }
 
 const isMain =
