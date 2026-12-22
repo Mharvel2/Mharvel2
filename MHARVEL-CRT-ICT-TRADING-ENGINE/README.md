@@ -27,3 +27,12 @@ v1.0.0 created 2026-12-22. Jordan's system spec saved as `config/system.json` an
 `config/trading-model.json`: HTF W1/D1/H4, intermediate H1, execution M15/M5/M1; 11-field
 analysis output (market_bias → confidence_and_evidence). Pending Jordan: main pairs beyond
 XAUUSD/BTC, minimum RR + risk %, sessions, MT5 footprint availability.
+
+## HTTP server (merged ZIP server, adapted)
+`npm run server` (PORT 8787, MOCK_MODEL=true default-safe).
+- GET /health, GET /instruments
+- POST /analyze multipart: files named D1/H4/H1/M15 (or single chart + timeframe field), field instrument=XAUUSD
+- GET /analyses?instrument=XAUUSD&limit=20, GET /analyses/:id
+- POST /feedback {analysisId, correction, outcome}
+Storage: SQLite database/engine.db (analyses table). Postgres from the ZIP is
+optional later; no plain-text DB password is committed.

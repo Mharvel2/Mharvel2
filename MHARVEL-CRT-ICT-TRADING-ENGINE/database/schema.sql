@@ -17,3 +17,7 @@ CREATE TABLE IF NOT EXISTS feedback (
   id INTEGER PRIMARY KEY, setup_id INTEGER REFERENCES setups(id),
   source TEXT NOT NULL, correction TEXT NOT NULL, applied INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS idx_setups_symbol_date ON setups(symbol, created_at_wat);
+CREATE TABLE IF NOT EXISTS analyses (
+  id TEXT PRIMARY KEY, created_at TEXT NOT NULL, instrument TEXT,
+  timeframes TEXT, model_status TEXT, decision TEXT, analysis TEXT,
+  screenshot_sha256 TEXT);

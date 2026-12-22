@@ -10,7 +10,7 @@
 | 7 | Correction & feedback retrieval | DONE v1 | src/feedback-retrieval.ts loads examples/mistakes, retrieves lessons by instrument/direction |
 | 8 | Historical backtesting | NOT STARTED | needs model choice + costs; live candle feeds now connected |
 | 9 | Test against unseen charts | NOT STARTED | needs example volume first; blind grading vs Jordan labels |
-| 10 | Deploy personal trading agent | NOT STARTED | analysis/alerts only, Jordan executes; no auto-trade |
+| 10 | Deploy personal trading agent | PARTIAL | Fastify server merged (multi-upload /analyze, history, feedback, SQLite); deployment host + key pending; analysis only, Jordan executes |
 Plus: live data (Kraken BTC, GC=F gold) + economic calendar news gate connected 2026-12-22.
 Docs: dev.meta.ai chart analysis cookbook, image understanding, Model API.
 Cookbook warnings adopted: structured output guarantees shape not correctness;

@@ -1,11 +1,13 @@
 services:
   engine:
     build: .
+    command: npm run server
+    ports:
+      - "8787:8787"
     environment:
-      # Mock by default so it runs with no key. For live analysis pass a real
-      # MODEL_API_KEY via your shell/.env and set MOCK_MODEL=false.
       MOCK_MODEL: "${MOCK_MODEL:-true}"
       MODEL_API_KEY: "${MODEL_API_KEY:-}"
+      PORT: "8787"
     volumes:
       - ./database:/app/database
       - ./examples:/app/examples
