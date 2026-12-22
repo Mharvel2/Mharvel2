@@ -90,3 +90,12 @@ export const trainingExampleSchema = z.object({
   }
 });
 export type TrainingExample = z.infer<typeof trainingExampleSchema>;
+
+// Mistake/correction record (Jordan-verified lessons, e.g. MISTAKE_001 false MSS).
+export const mistakeRecordSchema = z.object({
+  mistake: z.string().min(1),
+  correction: z.string().min(1),
+  lesson: z.string().min(1),
+  status: z.enum(["VERIFIED_BY_USER", "PENDING_REVIEW"]),
+});
+export type MistakeRecord = z.infer<typeof mistakeRecordSchema>;
