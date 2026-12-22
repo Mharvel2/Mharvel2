@@ -1,0 +1,10 @@
+{
+  "name": "mharvel-crt-ict-trading-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MHARVELFX ICT/SMC/CRT screenshot-grading engine \u2014 analysis only, no auto-trade",
+  "main": "src/index.ts",
+  "scripts": {
+    "check": "node src/index.ts"
+  }
+}

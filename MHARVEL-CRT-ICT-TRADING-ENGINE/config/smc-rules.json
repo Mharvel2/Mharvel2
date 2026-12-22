@@ -1,0 +1,28 @@
+{
+  "framework": "Smart Money Concepts + order flow",
+  "version": "1.0.0",
+  "structure": {
+    "swing": "fractal high/low, labelled HH/HL/LH/LL",
+    "bos": "close beyond protected swing with trend (continuation)",
+    "choch": "close beyond protected swing against trend (reversal warning)",
+    "wickRule": "wicks sweep liquidity; closes break structure"
+  },
+  "zones": {
+    "orderBlock": "last opposite candle before displacement that broke structure \u2014 random opposing candle is not an OB",
+    "fvg": "three-candle imbalance; fresh > mitigated > invalidated",
+    "breaker": "OB closed through on far side flips polarity",
+    "inducement": "minor swing between price and zone that traps early entries"
+  },
+  "orderFlow": {
+    "absorption": "heavy volume at extreme, price fails to progress",
+    "diagonalImbalance": "300%+ bid/ask imbalance in trade direction after sweep",
+    "deltaDivergence": "price new extreme, CVD fails to confirm",
+    "value": "POC/VAH/VAL \u2014 enter at value edge, avoid mid-value",
+    "caveat": "Requires footprint/delta data. MT5 tick volume is not real volume; BTC exchange volume is real."
+  },
+  "numericCrossCheck": {
+    "tool": "../mharvelfx-ict-model/tools/analyze.py",
+    "library": "smartmoneyconcepts==0.0.27 (MIT)",
+    "role": "cross-check screenshot read against OHLC detections; never a standalone signal"
+  }
+}

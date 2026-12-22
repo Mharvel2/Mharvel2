@@ -1,0 +1,42 @@
+{
+  "model": "Candle Range Theory (CRT)",
+  "version": "1.0.0",
+  "definition": "A higher-timeframe candle defines a range. Price sweeps one side of that range (liquidity grab), closes back inside, then expands toward the opposite side.",
+  "sequence": [
+    "1. Mark HTF candle high/low (the CRT range) and its 50% equilibrium",
+    "2. Wait for sweep of one side: wick beyond range, close back inside",
+    "3. Drop to LTF: displacement + MSS/CHoCH by close against the sweep direction",
+    "4. Enter on retest of LTF FVG/OB/breaker in premium (sell) or discount (buy)",
+    "5. Targets: range 50% first, opposite side of range second, external liquidity third"
+  ],
+  "timeframeMapping": {
+    "1D": [
+      "1H",
+      "15m"
+    ],
+    "4H": [
+      "15m",
+      "5m"
+    ],
+    "1H": [
+      "5m",
+      "1m"
+    ],
+    "15m": [
+      "1m"
+    ]
+  },
+  "validSweep": {
+    "wickBeyondRange": true,
+    "closeBackInside": true,
+    "acceptanceBeyondRange": "NOT a sweep \u2014 breakout, CRT invalid that side"
+  },
+  "invalidation": "HTF/LTF candle acceptance (close + hold) beyond the swept extreme",
+  "noTrade": [
+    "Price mid-range with no sweep",
+    "Sweep against HTF bias with no LTF MSS",
+    "RR to range 50% below minimum",
+    "Red-folder news inside 30 minutes"
+  ],
+  "notes": "CRT is a hypothesis under training: every call logged, outcome reviewed, weights changed only with evidence."
+}

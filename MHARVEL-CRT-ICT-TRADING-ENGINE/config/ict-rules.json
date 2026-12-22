@@ -1,0 +1,40 @@
+{
+  "framework": "ICT (Inner Circle Trader) concepts",
+  "version": "1.0.0",
+  "bias": "Daily/4H structure + draw on liquidity decides direction; neutral/range = edges only",
+  "liquidity": [
+    "BSL/SSL",
+    "EQH/EQL",
+    "PDH/PDL",
+    "PWH/PWL",
+    "Asia/London/NY session highs and lows",
+    "old highs/lows"
+  ],
+  "pdArrays": [
+    "order block",
+    "fair value gap",
+    "breaker block",
+    "mitigation block",
+    "liquidity void",
+    "OTE 62-79%"
+  ],
+  "concepts": {
+    "displacement": "decisive body expansion leaving a strict FVG; small overlapping candles do not count",
+    "mss": "market structure shift confirmed by candle close through protected swing; wick-only does not count",
+    "premiumDiscount": "sells from premium (>50% of dealing range), buys from discount (<50%)",
+    "po3Amd": "accumulation \u2192 manipulation (sweep) \u2192 distribution, aligned with HTF bias",
+    "killzones": "London and New York sessions preferred; exact WAT times shift with US/UK daylight saving \u2014 verify per date"
+  },
+  "sequence": [
+    "HTF bias",
+    "liquidity objective",
+    "premium/discount location",
+    "sweep",
+    "displacement + FVG",
+    "MSS/BOS by close",
+    "retest of PD array",
+    "invalidation + liquidity target",
+    "RR validation"
+  ],
+  "rule": "An FVG, OB or opposing candle alone never creates a signal. The full sequence must be evaluated."
+}

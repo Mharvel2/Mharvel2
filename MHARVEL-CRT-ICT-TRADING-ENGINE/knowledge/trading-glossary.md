@@ -1,0 +1,18 @@
+# Trading Glossary
+- **BSL / SSL** — buy-side / sell-side liquidity: stops resting above highs / below lows.
+- **BOS** — break of structure: close beyond protected swing, with trend.
+- **CHoCH / MSS** — change of character / market structure shift: close against trend, reversal evidence.
+- **CRT** — candle range theory: HTF candle range, sweep one side, expand to the other.
+- **Displacement** — aggressive body expansion leaving imbalance; shows intent.
+- **DOL** — draw on liquidity: where price is most likely being pulled.
+- **EQH / EQL** — equal highs/lows: engineered liquidity pool.
+- **FVG** — fair value gap: three-candle imbalance price often retests.
+- **HTF / LTF** — higher / lower timeframe.
+- **OB** — order block: last opposite candle before displacement that broke structure.
+- **OTE** — optimal trade entry: 62–79% retracement of the dealing range.
+- **PD array** — premium/discount array: OB, FVG, breaker, mitigation block, void.
+- **PDH/PDL, PWH/PWL** — previous day/week high and low.
+- **PO3 / AMD** — power of three: accumulation, manipulation, distribution.
+- **Premium / discount** — above / below 50% of the dealing range.
+- **Sweep** — wick through liquidity with close back inside. Acceptance beyond = breakout, not sweep.
+- **CVD** — cumulative volume delta. **POC/VAH/VAL** — point of control, value area high/low.
