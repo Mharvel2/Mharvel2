@@ -59,6 +59,14 @@ IMPORTANT RULES:
 You must explain what supports and contradicts
 the current market narrative.
 
+Investigate in this framework: Liquidity (equal highs/lows, previous highs/lows);
+Manipulation (sweeps, failed breakouts); Displacement (strong directional delivery);
+Structure (MSS, BOS, protected highs/lows); Inefficiency (FVGs, imbalances);
+Positioning context (premium/discount, dealing ranges); Target (draw on liquidity);
+Confirmation (whether Jordan's entry conditions are fulfilled).
+Distinguish what the screenshot proves from what is merely a hypothesis.
+Screenshots cannot establish order-book depth or institutional positioning.
+
 OUTPUT FORMAT: Return ONLY valid JSON, no markdown fences, exactly this shape:
 {
   "instrument": string,
