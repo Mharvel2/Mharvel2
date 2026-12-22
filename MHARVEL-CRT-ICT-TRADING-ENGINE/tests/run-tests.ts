@@ -38,4 +38,32 @@ import { parseChartArgs } from "../src/index.ts";
 const shots = parseChartArgs(["M15=m.png", "D1=d.png", "H4=h4.png", "H1=h1.png"]);
 assert.deepEqual(shots.map((s) => s.timeframe), ["D1", "H4", "H1", "M15"]);
 ok("multi-screenshot args sorted D1,H4,H1,M15");
-console.log(`\n${n}/${n} tests passed (incl. phase 4)`);
+// 9-13. Deterministic CRT (Jordan spec 2026-12-22)
+import { crtReference, sweepReclaim, cisd, expansion, crtPlan, crtInvalidated } from "../src/crt-deterministic.ts";
+const C = (o:number,h:number,l:number,c:number) => ({ time:0, open:o, high:h, low:l, close:c, volume:null });
+const ref = crtReference(C(105,110,100,108));
+assert.equal(ref.midpoint, 105); ok("CRT reference high/low/50% midpoint");
+// bullish sweep below 100, reclaim within 2 M15
+const bull = [C(102,103,101,101.5), C(101.5,102,99.2,99.8), C(99.8,101,99.5,100.6)];
+const sw = sweepReclaim(bull, ref, "BULLISH");
+assert.ok(sw.swept && sw.reclaimed && sw.extreme === 99.2); ok("bullish sweep + reclaim within two M15");
+// late reclaim (3rd candle) fails
+const late = [C(101,101,99,99.5), C(99.5,100,98.8,99.2), C(99.2,99.8,98.9,99.4), C(99.4,101,99.3,100.5)];
+assert.ok(!sweepReclaim(late, ref, "BULLISH").reclaimed); ok("reclaim after two M15 rejected");
+// bearish mirror
+const bear = [C(108,109,107,108.5), C(108.5,110.8,108,110.2), C(110.2,110.5,109,109.4)];
+assert.ok(sweepReclaim(bear, ref, "BEARISH").reclaimed); ok("bearish sweep above high + reclaim");
+// CISD: first opposing (bearish) candle open 102, later body close above
+const cisdSeq = [C(101,102.5,100.8,102), C(102,102.4,100.5,101), C(101,103,100.8,102.6)];
+assert.ok(cisd(cisdSeq, "BULLISH").confirmed); ok("CISD body close beyond first opposing open");
+assert.ok(!cisd(cisdSeq.slice(0,2), "BULLISH").confirmed); // opposing open=102, no close above yet ok("no CISD without close beyond");
+// expansion: displacement + FVG + swing break
+const exp = [C(100,101,99.5,100.5), C(100.5,104,100.4,103.8), C(103.8,105,102,104.5)];
+assert.ok(expansion(exp, "BULLISH").confirmed); ok("expansion displacement+FVG+swing break");
+// plan + invalidation
+const plan = crtPlan(ref, "BULLISH", 99.2);
+assert.deepEqual(plan.targets, [105, 110]); assert.equal(plan.stopLevel, 99.2);
+ok("targets midpoint then opposite boundary, stop beyond sweep extreme");
+assert.ok(crtInvalidated(99.5, ref, "BULLISH") && !crtInvalidated(100.5, ref, "BULLISH"));
+ok("H4 close beyond boundary invalidates, inside does not");
+console.log(`\n${n}/${n} tests passed`);

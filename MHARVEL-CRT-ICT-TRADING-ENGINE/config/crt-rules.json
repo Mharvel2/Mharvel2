@@ -38,5 +38,27 @@
     "RR to range 50% below minimum",
     "Red-folder news inside 30 minutes"
   ],
-  "notes": "CRT is a hypothesis under training: every call logged, outcome reviewed, weights changed only with evidence."
+  "notes": "CRT is a hypothesis under training: every call logged, outcome reviewed, weights changed only with evidence.",
+  "deterministic_v2": {
+    "instrument_focus": "XAUUSD",
+    "reference": "H4 11:00-15:00 WAT",
+    "levels": [
+      "high",
+      "low",
+      "50% midpoint"
+    ],
+    "setup_window": "following H4 candle",
+    "bullish_sweep": "below reference low, reclaim within two M15 candles",
+    "bearish_sweep": "above reference high, reclaim within two M15 candles",
+    "cisd": "M15 body close beyond first opposing candle open",
+    "expansion": "displacement + FVG + nearest M15 swing break",
+    "entry": "FVG retest",
+    "stop": "beyond sweep extreme",
+    "targets": [
+      "50% midpoint",
+      "opposite range boundary"
+    ],
+    "invalidation": "H4 close beyond reference boundary",
+    "code": "src/crt-deterministic.ts"
+  }
 }
