@@ -7,7 +7,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { validatePacket, type ScreenshotPacket } from "./chart-reader.ts";
 import { scoreSetup, type GateEvidence } from "./market-analyser.ts";
-import { parseAnalysisOutput, type AnalysisOutput } from "./schema.ts";
+import { analysisOutputSchema, parseAnalysisOutput, type AnalysisOutput } from "./schema.ts";
 
 export * from "./chart-reader.ts";
 export * from "./smc-engine.ts";
@@ -103,6 +103,13 @@ function mimeType(imagePath: string): string {
 }
 
 export async function analyseChart(imagePath: string): Promise<AnalysisOutput> {
+  if (process.env.MOCK_MODEL === "true") {
+    // Offline mock: returns Jordan's example contract, clearly labelled.
+    // Proves the pipeline (schema validation, output shape) with no key/API call.
+    console.error("[MOCK_MODEL=true] no API call; returning config/example-output.json");
+    return analysisOutputSchema.parse(
+      JSON.parse(fs.readFileSync("config/example-output.json", "utf8")));
+  }
   const apiKey = process.env.MODEL_API_KEY;
   if (!apiKey || apiKey === "your_meta_model_api_key") {
     throw new Error(
@@ -158,7 +165,6 @@ Do not guess unreadable price levels.
   const content = result.choices[0]?.message?.content;
   if (!content) throw new Error("Model returned no analysis content.");
   const analysis = parseAnalysisOutput(content); // throws if shape/rules violated
-  console.log(JSON.stringify(analysis, null, 2));
   return analysis;
 }
 
@@ -167,7 +173,9 @@ const isMain =
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (isMain) {
-  analyseChart(process.argv[2] ?? "./chart.png").catch((err: unknown) => {
+  analyseChart(process.argv[2] ?? "./chart.png")
+    .then((a) => console.log(JSON.stringify(a, null, 2)))
+    .catch((err: unknown) => {
     console.error(err instanceof Error ? err.message : err);
     process.exit(1);
   });

@@ -6,7 +6,9 @@
   "main": "src/index.ts",
   "scripts": {
     "check": "tsc --noEmit",
-    "dev": "tsx src/index.ts"
+    "dev": "tsx src/index.ts",
+    "test": "tsx tests/run-tests.ts",
+    "db:init": "tsx src/db-init.ts"
   },
   "directories": {
     "example": "examples"
