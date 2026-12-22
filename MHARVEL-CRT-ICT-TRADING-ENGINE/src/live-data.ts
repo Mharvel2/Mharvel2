@@ -53,11 +53,26 @@ export async function fetchGoldCandles(timeframe = "M15"): Promise<LiveSnapshot>
     time: t * 1000, open: q.open[i] ?? NaN, high: q.high[i] ?? NaN,
     low: q.low[i] ?? NaN, close: q.close[i] ?? NaN, volume: q.volume[i] ?? null,
   })).filter((c) => Number.isFinite(c.close));
-  const last = candles[candles.length - 1]!;
+  // Yahoo has no 4h interval: aggregate H1 into true H4 buckets (UTC-aligned).
+  const agg = timeframe === "H4" ? aggregate(candles, 4) : candles;
+  const last = agg[agg.length - 1]!;
   return {
     instrument: "XAUUSD (via GC=F futures)", source: "Yahoo chart API, COMEX GC=F",
     fetched_at: new Date().toISOString(), last_close: last.close,
-    last_candle_time: new Date(last.time).toISOString(), candles,
+    last_candle_time: new Date(last.time).toISOString(), candles: agg,
     note: "Futures basis vs spot: confirm exact levels on MT5. Last candle may be forming/delayed.",
   };
+}
+
+export function aggregate(cs: Candle[], factor: number): Candle[] {
+  const bucketMs = factor * 3600_000, out: Candle[] = [];
+  for (const c of cs) {
+    const t = Math.floor(c.time / bucketMs) * bucketMs;
+    const last = out[out.length - 1];
+    if (last && last.time === t) {
+      last.high = Math.max(last.high, c.high); last.low = Math.min(last.low, c.low);
+      last.close = c.close; last.volume = (last.volume ?? 0) + (c.volume ?? 0);
+    } else out.push({ ...c, time: t });
+  }
+  return out;
 }

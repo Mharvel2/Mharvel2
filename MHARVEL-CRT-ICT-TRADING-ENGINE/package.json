@@ -9,7 +9,8 @@
     "dev": "tsx src/index.ts",
     "test": "tsx tests/run-tests.ts",
     "db:init": "tsx src/db-init.ts",
-    "server": "tsx src/server.ts"
+    "server": "tsx src/server.ts",
+    "monitor": "tsx src/monitor.ts"
   },
   "directories": {
     "example": "examples"
