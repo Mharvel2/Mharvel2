@@ -39,7 +39,7 @@ const shots = parseChartArgs(["M15=m.png", "D1=d.png", "H4=h4.png", "H1=h1.png"]
 assert.deepEqual(shots.map((s) => s.timeframe), ["D1", "H4", "H1", "M15"]);
 ok("multi-screenshot args sorted D1,H4,H1,M15");
 // 9-13. Deterministic CRT (Jordan spec 2026-12-22)
-import { crtReference, sweepReclaim, cisd, expansion, crtPlan, crtInvalidated } from "../src/crt-deterministic.ts";
+import { crtReference, sweepReclaim, cisd, midpointHitBeforeEntry, expansion, crtPlan, crtInvalidated } from "../src/crt-deterministic.ts";
 const C = (o:number,h:number,l:number,c:number) => ({ time:0, open:o, high:h, low:l, close:c, volume:null });
 const ref = crtReference(C(105,110,100,108));
 assert.equal(ref.midpoint, 105); ok("CRT reference high/low/50% midpoint");
@@ -53,10 +53,16 @@ assert.ok(!sweepReclaim(late, ref, "BULLISH").reclaimed); ok("reclaim after two 
 // bearish mirror
 const bear = [C(108,109,107,108.5), C(108.5,110.8,108,110.2), C(110.2,110.5,109,109.4)];
 assert.ok(sweepReclaim(bear, ref, "BEARISH").reclaimed); ok("bearish sweep above high + reclaim");
-// CISD: first opposing (bearish) candle open 102, later body close above
-const cisdSeq = [C(101,102.5,100.8,102), C(102,102.4,100.5,101), C(101,103,100.8,102.6)];
-assert.ok(cisd(cisdSeq, "BULLISH").confirmed); ok("CISD body close beyond first opposing open");
-assert.ok(!cisd(cisdSeq.slice(0,2), "BULLISH").confirmed); // opposing open=102, no close above yet ok("no CISD without close beyond");
+// CISD: unbroken bearish run into sweep (opens 104,102,101), body close above 104
+const cisdSeq = [C(104,104.5,101.5,102), C(102,102.4,100.5,101), C(101,101.2,99.2,100.4), C(100.4,105,100.2,104.6)];
+const cisdRes = cisd(cisdSeq, "BULLISH", 2);
+assert.ok(cisdRes.confirmed && cisdRes.level === 104 && cisdRes.runStart === 0);
+ok("CISD body close beyond first candle open of unbroken opposing run");
+assert.ok(!cisd(cisdSeq.slice(0,3), "BULLISH", 2).confirmed);
+ok("no CISD without body close beyond run open (wick does not count)");
+assert.ok(midpointHitBeforeEntry([C(102,105.2,101,104)], "BULLISH", 105, 0, 1));
+assert.ok(!midpointHitBeforeEntry([C(102,104.8,101,104)], "BULLISH", 105, 0, 1));
+ok("skip if midpoint hit before FVG retest entry");
 // expansion: displacement + FVG + swing break
 const exp = [C(100,101,99.5,100.5), C(100.5,104,100.4,103.8), C(103.8,105,102,104.5)];
 assert.ok(expansion(exp, "BULLISH").confirmed); ok("expansion displacement+FVG+swing break");

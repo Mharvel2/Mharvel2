@@ -24,7 +24,7 @@ export function sweepReclaim(m15: Candle[], ref: CrtReference, dir: Direction): 
     if (!swept) continue;
     for (let j = i; j <= Math.min(i + 2, m15.length - 1); j++) {
       const r = m15[j]!;
-      const reclaimed = dir === "BULLISH" ? r.close > ref.low : r.close < ref.high;
+      const reclaimed = dir === "BULLISH" ? r.close >= ref.low : r.close <= ref.high;
       if (reclaimed) return { swept: true, reclaimed: true, sweepIndex: i,
         reclaimIndex: j, extreme: dir === "BULLISH"
           ? Math.min(...m15.slice(i, j + 1).map((x) => x.low))
@@ -37,26 +37,37 @@ export function sweepReclaim(m15: Candle[], ref: CrtReference, dir: Direction): 
 }
 
 /**
- * CISD: M15 body close beyond the first opposing candle's open.
- * Opposing candle = first candle delivering against the setup direction
- * (bearish body for bullish setup) at/after `fromIndex`. ASSUMPTION flagged
- * for Jordan: if his first-opposing-candle anchor differs, change here only.
+ * CISD (Jordan definition, ZIP rules.json 2026-12-22): find the unbroken run
+ * of opposing-colour M15 candles that drove into the sweep; confirmation is an
+ * M15 BODY close beyond the OPEN of the FIRST candle in that run. Wick-only
+ * penetration does not count.
  */
-export function cisd(m15: Candle[], dir: Direction, fromIndex = 0):
-  { confirmed: boolean; opposingIndex: number; cisdIndex: number; level: number | null } {
-  let opp = -1;
-  for (let i = fromIndex; i < m15.length; i++) {
+export function opposingRun(m15: Candle[], dir: Direction, sweepIndex: number):
+  { startIndex: number; endIndex: number; firstOpen: number | null } {
+  const opposing = (c: Candle) => dir === "BULLISH" ? c.close < c.open : c.close > c.open;
+  let end = sweepIndex;
+  while (end >= 0 && !opposing(m15[end]!)) end--;
+  if (end < 0) return { startIndex: -1, endIndex: -1, firstOpen: null };
+  let start = end;
+  while (start - 1 >= 0 && opposing(m15[start - 1]!)) start--;
+  return { startIndex: start, endIndex: end, firstOpen: m15[start]!.open };
+}
+export function cisd(m15: Candle[], dir: Direction, sweepIndex: number):
+  { confirmed: boolean; runStart: number; cisdIndex: number; level: number | null } {
+  const run = opposingRun(m15, dir, sweepIndex);
+  if (run.firstOpen === null) return { confirmed: false, runStart: -1, cisdIndex: -1, level: null };
+  for (let i = sweepIndex; i < m15.length; i++) {
     const c = m15[i]!;
-    if (dir === "BULLISH" ? c.close < c.open : c.close > c.open) { opp = i; break; }
+    if (dir === "BULLISH" ? c.close > run.firstOpen : c.close < run.firstOpen)
+      return { confirmed: true, runStart: run.startIndex, cisdIndex: i, level: run.firstOpen };
   }
-  if (opp < 0) return { confirmed: false, opposingIndex: -1, cisdIndex: -1, level: null };
-  const level = m15[opp]!.open;
-  for (let i = opp + 1; i < m15.length; i++) {
-    const c = m15[i]!;
-    if (dir === "BULLISH" ? c.close > level : c.close < level)
-      return { confirmed: true, opposingIndex: opp, cisdIndex: i, level };
-  }
-  return { confirmed: false, opposingIndex: opp, cisdIndex: -1, level };
+  return { confirmed: false, runStart: run.startIndex, cisdIndex: -1, level: run.firstOpen };
+}
+/** Skip condition: midpoint hit before FVG retest entry = no trade. */
+export function midpointHitBeforeEntry(m15: Candle[], dir: Direction,
+  midpoint: number, fromIndex: number, entryIndex: number): boolean {
+  return m15.slice(fromIndex, entryIndex).some((c) =>
+    dir === "BULLISH" ? c.high >= midpoint : c.low <= midpoint);
 }
 
 /** Strict 3-candle FVG in direction; returns gap zone or null. */

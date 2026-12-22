@@ -50,7 +50,7 @@
     "setup_window": "following H4 candle",
     "bullish_sweep": "below reference low, reclaim within two M15 candles",
     "bearish_sweep": "above reference high, reclaim within two M15 candles",
-    "cisd": "M15 body close beyond first opposing candle open",
+    "cisd": "M15 body close beyond open of first candle in unbroken opposing-colour run driving into sweep; wick-only does not count",
     "expansion": "displacement + FVG + nearest M15 swing break",
     "entry": "FVG retest",
     "stop": "beyond sweep extreme",
@@ -59,6 +59,30 @@
       "opposite range boundary"
     ],
     "invalidation": "H4 close beyond reference boundary",
-    "code": "src/crt-deterministic.ts"
+    "code": "src/crt-deterministic.ts",
+    "skip_condition": "midpoint hit before FVG retest entry",
+    "timezone_caveat": "verify broker server timezone/H4 boundaries align to 11:00-15:00 WAT; do not assume",
+    "backtest_protocol": {
+      "min_setups": 50,
+      "preferred_setups": 100,
+      "include_spread": true,
+      "rules_fixed_during_test": true,
+      "record_separately": [
+        "news_releases",
+        "macro_bias"
+      ],
+      "risk_gate": "do not risk money until tested"
+    },
+    "context_only": [
+      "BOS",
+      "CHoCH",
+      "MSS",
+      "FVG",
+      "IFVG",
+      "ORDER_BLOCK",
+      "BREAKER_BLOCK",
+      "PREMIUM_DISCOUNT",
+      "EQUAL_HIGHS_LOWS"
+    ]
   }
 }
