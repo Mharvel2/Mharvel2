@@ -1,0 +1,38 @@
+{
+  "policy": "public no-key sources only; no broker login; analysis support, never auto-trade",
+  "btc": {
+    "source": "Kraken public OHLC XBTUSD",
+    "timeframes": [
+      "M1",
+      "M5",
+      "M15",
+      "H1",
+      "H4",
+      "D1",
+      "W1"
+    ],
+    "real_volume": true,
+    "verified": "2026-12-22"
+  },
+  "xauusd": {
+    "source": "Yahoo chart API COMEX GC=F gold futures",
+    "timeframes": [
+      "M1",
+      "M5",
+      "M15",
+      "H1",
+      "D1",
+      "W1"
+    ],
+    "real_volume": true,
+    "verified": "2026-12-22",
+    "warning": "futures basis vs spot XAUUSD; confirm exact levels on Jordan MT5 quote; Stooq 403 blocked"
+  },
+  "economic_calendar": {
+    "source": "ForexFactory weekly JSON mirror (faireconomy)",
+    "news_gate": "High impact USD within +/-60m flagged before entry"
+  },
+  "blocked": {
+    "binance": "HTTP 451 geo-blocked from this VM (2026-12-22)"
+  }
+}
