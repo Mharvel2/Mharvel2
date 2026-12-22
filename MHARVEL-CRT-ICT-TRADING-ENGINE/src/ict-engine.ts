@@ -5,8 +5,9 @@ export function biasFromSwings(swings: Swing[]): Bias {
   const highs = swings.filter(s => s.kind === "high").slice(-2);
   const lows = swings.filter(s => s.kind === "low").slice(-2);
   if (highs.length < 2 || lows.length < 2) return "neutral";
-  if (highs[1].level > highs[0].level && lows[1].level > lows[0].level) return "bullish";
-  if (highs[1].level < highs[0].level && lows[1].level < lows[0].level) return "bearish";
+  const [h0, h1] = highs as [Swing, Swing]; const [l0, l1] = lows as [Swing, Swing];
+  if (h1.level > h0.level && l1.level > l0.level) return "bullish";
+  if (h1.level < h0.level && l1.level < l0.level) return "bearish";
   return "neutral";
 }
 export function location(price: number, rangeHigh: number, rangeLow: number) {

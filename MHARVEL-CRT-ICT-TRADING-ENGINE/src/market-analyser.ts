@@ -15,7 +15,7 @@ export function scoreSetup(e: GateEvidence, minRr = 1.5): { score: number; verdi
     ["displacement-and-fvg", e.displacementWithFvg], ["mss-bos-close", e.mssBosByClose],
     ["pd-array", e.freshPdArray], ["order-flow", e.orderFlowAgrees],
     ["risk-rr-news", e.rrToTp1 >= minRr && e.newsClear]];
-  let score = gates.reduce((s, [, ok], i) => s + (ok === true ? WEIGHTS[i] : 0), 0);
+  let score = gates.reduce((s, [, ok], i) => s + (ok === true ? (WEIGHTS[i] ?? 0) : 0), 0);
   if (!e.sweepTaken) score = Math.min(score, 54);
   if (!e.displacementWithFvg || !e.mssBosByClose) score = Math.min(score, 64);
   const failedGates = gates.filter(([, ok]) => ok === false).map(([n]) => n);

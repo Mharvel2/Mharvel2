@@ -4,8 +4,9 @@ export interface Fvg { index: number; direction: "bullish" | "bearish"; top: num
 export function detectFvgs(c: Candle[]): Fvg[] {
   const out: Fvg[] = [];
   for (let i = 1; i < c.length - 1; i++) {
-    if (c[i - 1].high < c[i + 1].low) out.push({ index: i, direction: "bullish", top: c[i + 1].low, bottom: c[i - 1].high });
-    if (c[i - 1].low > c[i + 1].high) out.push({ index: i, direction: "bearish", top: c[i - 1].low, bottom: c[i + 1].high });
+    const prev = c[i - 1]!, next = c[i + 1]!;
+    if (prev.high < next.low) out.push({ index: i, direction: "bullish", top: next.low, bottom: prev.high });
+    if (prev.low > next.high) out.push({ index: i, direction: "bearish", top: prev.low, bottom: next.high });
   }
   return out;
 }
@@ -14,8 +15,9 @@ export function detectSwings(c: Candle[], lookback = 2): Swing[] {
   const out: Swing[] = [];
   for (let i = lookback; i < c.length - lookback; i++) {
     const w = c.slice(i - lookback, i + lookback + 1);
-    if (c[i].high === Math.max(...w.map(x => x.high))) out.push({ index: i, kind: "high", level: c[i].high });
-    if (c[i].low === Math.min(...w.map(x => x.low))) out.push({ index: i, kind: "low", level: c[i].low });
+    const bar = c[i]!;
+    if (bar.high === Math.max(...w.map(x => x.high))) out.push({ index: i, kind: "high", level: bar.high });
+    if (bar.low === Math.min(...w.map(x => x.low))) out.push({ index: i, kind: "low", level: bar.low });
   }
   return out;
 }
