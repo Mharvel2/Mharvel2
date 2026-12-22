@@ -23,5 +23,7 @@ No fabricated levels/candles/volume. No forced trades. Jordan's corrections over
 Weights change only with logged outcome evidence.
 
 ## Status
-v1.0.0 created 2026-12-22. Pending Jordan: main pairs beyond XAUUSD/BTC, preferred model
-(sweep-MSS / CRT / PO3), execution timeframe, minimum RR + risk %, sessions, MT5 footprint availability.
+v1.0.0 created 2026-12-22. Jordan's system spec saved as `config/system.json` and merged into
+`config/trading-model.json`: HTF W1/D1/H4, intermediate H1, execution M15/M5/M1; 11-field
+analysis output (market_bias → confidence_and_evidence). Pending Jordan: main pairs beyond
+XAUUSD/BTC, minimum RR + risk %, sessions, MT5 footprint availability.

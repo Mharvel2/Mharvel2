@@ -1,0 +1,58 @@
+{
+  "system_name": "MHARVEL CRT ICT SMC MODEL",
+  "version": "1.0",
+  "owner": "MHARVELFX",
+  "philosophy": "Pure Price Action. No Noise.",
+  "primary_methodologies": [
+    "Candle Range Theory",
+    "Inner Circle Trader",
+    "Smart Money Concepts"
+  ],
+  "analysis_requirements": {
+    "multi_timeframe": true,
+    "identify_liquidity": true,
+    "identify_market_structure": true,
+    "identify_displacement": true,
+    "identify_fvg": true,
+    "identify_order_blocks": true,
+    "identify_premium_discount": true,
+    "identify_invalidations": true,
+    "distinguish_confirmed_from_possible": true
+  },
+  "timeframes": {
+    "higher_timeframe": [
+      "W1",
+      "D1",
+      "H4"
+    ],
+    "intermediate_timeframe": [
+      "H1"
+    ],
+    "execution_timeframe": [
+      "M15",
+      "M5",
+      "M1"
+    ]
+  },
+  "analysis_output": [
+    "market_bias",
+    "crt_context",
+    "liquidity_map",
+    "market_structure",
+    "institutional_narrative",
+    "draw_on_liquidity",
+    "entry_confirmation",
+    "stop_loss",
+    "take_profit",
+    "invalidation",
+    "confidence_and_evidence"
+  ],
+  "rules": {
+    "never_invent_price_levels": true,
+    "never_assume_a_liquidity_sweep": true,
+    "never_confuse_bos_with_mss": true,
+    "never_force_a_trade": true,
+    "always_explain_reasoning": true,
+    "allow_no_trade_conclusion": true
+  }
+}
