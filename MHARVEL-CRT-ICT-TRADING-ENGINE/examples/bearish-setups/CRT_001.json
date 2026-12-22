@@ -1,0 +1,12 @@
+{
+  "example_id": "CRT_001",
+  "instrument": "XAUUSD",
+  "direction": "BEARISH",
+  "setup_type": "CRT + ICT",
+  "higher_timeframe_bias": "BEARISH",
+  "liquidity_taken": "BUY_SIDE",
+  "confirmation": "MSS + DISPLACEMENT",
+  "entry_model": "FVG RETRACEMENT",
+  "outcome": "WIN",
+  "lesson": "Wait for confirmation before entry."
+}

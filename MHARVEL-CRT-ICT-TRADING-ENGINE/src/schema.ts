@@ -63,3 +63,30 @@ export function parseAnalysisOutput(text: string): AnalysisOutput {
   const cleaned = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   return analysisOutputSchema.parse(JSON.parse(cleaned));
 }
+
+// Training example record (Jordan-supplied labelled setups, e.g. CRT_001).
+export const trainingExampleSchema = z.object({
+  example_id: z.string().regex(/^[A-Z]+_\d+$/, "example_id like CRT_001"),
+  instrument: z.string().min(1),
+  direction: z.enum(["BULLISH", "BEARISH"]),
+  setup_type: z.string().min(1),
+  higher_timeframe_bias: z.enum(["BULLISH", "BEARISH", "NEUTRAL"]),
+  liquidity_taken: z.enum(["BUY_SIDE", "SELL_SIDE", "NONE"]),
+  confirmation: z.string().min(1),
+  entry_model: z.string().min(1),
+  outcome: z.enum(["WIN", "LOSS", "BREAKEVEN", "NO_ENTRY", "PENDING"]),
+  lesson: z.string().min(1),
+}).superRefine((v, ctx) => {
+  // Direction must agree with HTF bias unless bias is neutral (range edge trade).
+  if (v.higher_timeframe_bias !== "NEUTRAL" && v.higher_timeframe_bias !== v.direction) {
+    ctx.addIssue({ code: "custom", path: ["direction"],
+      message: "counter-bias example: direction must match HTF bias or bias must be NEUTRAL" });
+  }
+  // Bearish reversal takes buy-side liquidity; bullish takes sell-side.
+  const expected = v.direction === "BEARISH" ? "BUY_SIDE" : "SELL_SIDE";
+  if (v.liquidity_taken !== "NONE" && v.liquidity_taken !== expected) {
+    ctx.addIssue({ code: "custom", path: ["liquidity_taken"],
+      message: `${v.direction} setup should take ${expected} liquidity` });
+  }
+});
+export type TrainingExample = z.infer<typeof trainingExampleSchema>;
