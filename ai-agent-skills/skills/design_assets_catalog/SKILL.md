@@ -42,3 +42,11 @@ Pick assets by job, prefer Jordan-owned/original or clearly licensed free assets
 - Animated components/motion assets → `web_motion_catalog` + `motion_3d_studio`.
 - Image generation prompts/edits → `image_first_shot`; video assets/pipeline → `ai_video_studio`.
 - Background removal/product shots → `side_gig_services` concepts; Canva is connected for design work (verify before relying on live data).
+
+## Ethan design list audit (added 2026-12-23, Ethanm876 post 2135639813009322026)
+Each item checked at primary source 2026-12-23; none installed, no account/payment:
+- **recordmee.com** (incl. design.recordmee.com redirect, same site counted twice in post) — Reference/Defer: AI design/code prompt gallery for Claude/Cursor/Windsurf/Lovable, paid upsell, no price on homepage. Inspiration only; never copy prompts/templates/code into Jordan work beyond licence; account/payment needs approval. Duplicate of anti_slop prompt-brief gate.
+- **skill.lounchpad.com** — Skip: 404 DEPLOYMENT_NOT_FOUND verified 2026-12-23; "300 skills" claim unverifiable, broken link.
+- **recent.design** — Reference: free design-inspiration feed, browse anonymously. Borrow layout rhythm/direction only per anti_slop_design; never copy assets/branding/copy. Has a Jobs section — treat listings as leads, verify employer.
+- **fontinlogo.com** — Reference: identifies logo typefaces with Verified / Closest / Modified / Community-suggestion labels — treat only Verified as fact, others as leads. "Free font" label ≠ commercial licence; check the font's own licence (OFL etc.) and trademark before any MHARVEL/gadget use; no downloads without approval.
+- **affectui.com** — Reference/Defer, duplicate of web_motion_catalog entry (flohoeller/affectui): site states 332 React AI-product components, 75 free MIT, Pro one-time from $249, shadcn CLI/MCP install. MIT items usable with attribution only after per-item licence check + Jordan approval to install code; Pro = payment decision. Agent-UI patterns (approvals, handoffs, activity logs) relevant to clinic dashboard concepts.

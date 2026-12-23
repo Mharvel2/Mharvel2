@@ -1,0 +1,5 @@
+name: "job_application_system"
+title: "Job Application System"
+description: "Evaluate job postings, tailor CVs and cover letters, track applications and prepare interviews for Jordan's civil-engineering and remote-work search."
+category: "Work and knowledge"
+include_in_prompt: true

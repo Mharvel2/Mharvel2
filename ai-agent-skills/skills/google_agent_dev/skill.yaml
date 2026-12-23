@@ -1,5 +1,5 @@
 name: "google_agent_dev"
 title: "Google Agent Development"
-description: "Use Google agent and AI developer tools concepts safely for Jordan: Gemini, ADK/Agent Development Kit, Vertex AI, AI Studio, Colab, Firebase, BigQuery and Workspace automation patterns, reference-first with no accounts keys or spending without approval."
+description: "Use Google agent and AI developer tools concepts safely for Jordan: Gemini API CLI (dry-run first, free vs paid model gate, key via secure vault only), ADK/Agent Development Kit, Vertex AI, AI Studio, Colab, Firebase, BigQuery and Workspace automation patterns, reference-first with no accounts keys or spending without approval."
 category: "Work and knowledge"
 include_in_prompt: true

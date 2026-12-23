@@ -14,3 +14,13 @@ Original adaptation, 2026-12-18, of a public X post listing about 20 Google AI/a
 ## Workflow
 Define outcome, data classification, free/local alternative, estimated cost, IAM least privilege, evaluation set, human approval gates, rollback. Prototype smallest slice, measure, then ask Jordan before account/key/spending/deploy.
 Never put secrets in code/repos, never train on clinic/customer data without consent and NDPA review.
+
+## Gemini API CLI (added 2026-12-23, lwssfxhj post 2135551889119002706)
+Upstream audited read-only: github.com/google-gemini/gemini-api-cli, Apache-2.0, experimental/beta, commit 6b0ec20 checked 2026-12-23. One Go binary giving a shell agent Gemini text/image/tts/music/video generation, file/YouTube analysis, transcription, and background managed agents. NOT installed: real use needs a Gemini API key (account) and default model + image/video/music require paid billing; free tier is a named smaller model only (verify current model names/pricing on official docs before quoting). Claimed developer credit unverified — do not promise it.
+Safe workflow if Jordan approves install + key later:
+1. Pin a release version, verify checksum/signature; never `curl | bash` / `iwr | iex` install scripts blind.
+2. Key only via Secure Vault into OS keychain/env for the subprocess; never in chat, repo, skill file, or shell history. Set billing cap/alerts before first paid call; list paid commands and confirm before charges.
+3. Always `--dry-run` first (validates, redacts credentials, no network), inspect `--help`/`--usage`/`--schema`, prefer `--stream=false --output-format json` for parseable results, capture output file paths/interaction IDs.
+4. Data egress: prompts/files/YouTube URLs go to Google; files API retention stated 48h — no clinic/customer/personal/CV data, no confidential documents. Voice replication only with the voice owner's consent; no impersonation.
+5. Use cases for Jordan: repurpose long video/YouTube into X/Telegram drafts (human edit, anti-slop gate), research second opinion, image/voiceover drafts for gadgets/clinic, transcription. Muse native tools first; Gemini is a second engine, not a replacement.
+6. Embedded agent-skill installer (`install-skill`) writes into other agents' config — approval + dry-run before running; do not overwrite Muse skills.
